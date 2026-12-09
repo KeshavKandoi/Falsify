@@ -8,7 +8,6 @@ import importlib.util
 import json
 import os
 import shlex
-import shutil
 import sqlite3
 import subprocess
 import sys
@@ -26,14 +25,11 @@ from rich.text import Text
 
 from .audit import Config, replay, run
 from .contracts import compile_contract
-from .execution import FIXTURES, IMAGE
+from .execution import FIXTURES
 from .inference import (
     OLLAMA_MODEL,
     PROVIDER_ERRORS,
-    models,
-    ollama_models,
     propose_contracts,
-    sie_client,
 )
 from .repository import discover, index, ingest
 from .store import load, output_root
@@ -292,52 +288,19 @@ def report(format: ReportFormat = ReportFormat.JSON, output: Path | None = None)
             typer.echo(json.dumps(record, indent=2))
 
 
-async def catalog() -> list[dict[str, Any]]:
-    async with asyncio.timeout(3), sie_client(3) as client:
-        return list(await client.list_models())
-
-
 @app.command()
 def doctor() -> None:
     """Check installed dependencies and local service availability."""
-    diagnostics: dict[str, Any] = {
+    from .capabilities import docker_status, ollama_status, sie_status
+
+    diagnostics = {
         "python": {"version": sys.version.split()[0], "compatible": sys.version_info >= (3, 12)},
         "z3": importlib.util.find_spec("z3") is not None,
         "hypothesis": importlib.util.find_spec("hypothesis") is not None,
-        "docker": "Install Docker and start the daemon",
+        "docker": docker_status(),
+        "ollama": ollama_status(),
+        "sie": asyncio.run(sie_status()),
     }
-    if shutil.which("docker"):
-        try:
-            check = subprocess.run(
-                ["docker", "image", "inspect", IMAGE],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
-                text=True,
-                timeout=4,
-                check=False,
-            )
-            diagnostics["docker"] = "ready" if not check.returncode else check.stderr.strip()
-        except (OSError, subprocess.SubprocessError) as exc:
-            diagnostics["docker"] = str(exc)
-    try:
-        model = os.getenv("OLLAMA_MODEL", OLLAMA_MODEL)
-        installed = ollama_models()
-        diagnostics["ollama"] = {
-            "installed": installed,
-            "configured": model,
-            "available": model in installed,
-        }
-    except PROVIDER_ERRORS as exc:
-        diagnostics["ollama"] = {"available": False, "error": type(exc).__name__}
-    try:
-        available = asyncio.run(catalog())
-        diagnostics["sie"] = {"configured": models(), "catalog": available}
-    except PROVIDER_ERRORS as exc:
-        diagnostics["sie"] = {
-            "configured": models(),
-            "available": False,
-            "error": type(exc).__name__,
-        }
     typer.echo(json.dumps(diagnostics, indent=2))
 
 

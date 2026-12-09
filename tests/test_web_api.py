@@ -191,3 +191,23 @@ def test_cancel_job_preserves_terminal_state(tmp_path, monkeypatch):
         time.sleep(0.03)
     assert state == "CANCELLED"
     assert client.get(f"{PREFIX}/audits/{key}/results").status_code == 404
+
+
+def test_offline_workspace_disables_inference_requests(tmp_path, monkeypatch):
+    from apps.api import main
+
+    def unavailable():
+        pytest.fail("Offline workspace attempted inference")
+
+    monkeypatch.setenv("FALSIFY_WEB_INFERENCE", "0")
+    monkeypatch.setattr(main, "sie_status", unavailable)
+    monkeypatch.setattr(main, "ollama_status", unavailable)
+    client = TestClient(create_app(tmp_path, execution=False))
+    status = client.get(f"{PREFIX}/providers").json()
+    assert not status["sie"] and not status["ollama"] and not status["inference_enabled"]
+    repo = connect(client)
+    draft, _ = approve(client, repo)
+    job = {"repository": repo["id"], "contracts": [draft["id"]], "mode": "live"}
+    response = client.post(f"{PREFIX}/audits", headers=REQUEST, json=job)
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Web inference is disabled"

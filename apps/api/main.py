@@ -19,14 +19,13 @@ from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from falsify.audit import manifest, replay
+from falsify.capabilities import docker_status, ollama_status, sie_status
 from falsify.contracts import compile_contract
 from falsify.inference import (
     OLLAMA_MODEL,
     PROVIDER_ERRORS,
     lexical_candidates,
-    ollama_models,
     propose_contracts,
-    sie_client,
 )
 from falsify.repository import discover, index, ingest
 from falsify.store import digest, load
@@ -103,6 +102,7 @@ def create_app(data: Path | None = None, execution: bool | None = None) -> FastA
     enabled = local and (
         execution if execution is not None else os.getenv("FALSIFY_WEB_FIXTURES", "0") == "1"
     )
+    inference_enabled = local and os.getenv("FALSIFY_WEB_INFERENCE", "1") == "1"
     store = Store(data or Path(os.getenv("FALSIFY_WEB_DATA", ".falsify/web")))
     jobs = Jobs(store, enabled)
     app = FastAPI(title="Falsify Workspace", version="0.1.0")
@@ -210,23 +210,23 @@ def create_app(data: Path | None = None, execution: bool | None = None) -> FastA
 
     @app.get("/api/v1/providers")
     async def providers() -> dict[str, Any]:
-        def ollama() -> bool:
-            try:
-                return os.getenv("OLLAMA_MODEL", OLLAMA_MODEL) in ollama_models()
-            except PROVIDER_ERRORS:
-                return False
-
         if not local:
-            return {"sie": False, "ollama": False, "fixture_execution": False}
-        try:
-            async with asyncio.timeout(3), sie_client(3) as client:
-                sie = bool(await client.list_models())
-        except PROVIDER_ERRORS:
-            sie = False
+            return {"sie": False, "ollama": False, "docker": "disabled", "fixture_execution": False}
+        if inference_enabled:
+            sie, ollama, docker = await asyncio.gather(
+                sie_status(),
+                asyncio.to_thread(ollama_status),
+                asyncio.to_thread(docker_status),
+            )
+        else:
+            sie, ollama = {"available": False}, {"available": False}
+            docker = await asyncio.to_thread(docker_status)
         return {
-            "sie": sie,
-            "ollama": await asyncio.to_thread(ollama) if local else False,
-            "fixture_execution": enabled,
+            "sie": sie["available"],
+            "ollama": ollama["available"],
+            "docker": docker,
+            "fixture_execution": enabled and docker == "ready",
+            "inference_enabled": inference_enabled,
         }
 
     @app.get("/api/v1/demo/scenarios")
@@ -379,6 +379,8 @@ def create_app(data: Path | None = None, execution: bool | None = None) -> FastA
     @app.post("/api/v1/contracts/propose")
     def propose(payload: ProposalInput, owner: Owner) -> dict[str, Any]:
         repo = repository(payload.repository, owner)
+        if not inference_enabled:
+            raise HTTPException(403, "Web inference is disabled")
         if not repo["fixture"]:
             raise HTTPException(403, "Web inference is restricted to bundled fixtures")
         source, entries, _ = inventory(repo)
@@ -430,6 +432,8 @@ def create_app(data: Path | None = None, execution: bool | None = None) -> FastA
         return save_contract(payload, owner)
 
     def launch(payload: AuditInput, owner: str, task: str) -> dict[str, Any]:
+        if payload.mode == "live" and not inference_enabled:
+            raise HTTPException(403, "Web inference is disabled")
         repo = repository(payload.repository, owner)
         if not repo["fixture"]:
             raise HTTPException(403, "Execution is restricted to bundled fixture repositories")

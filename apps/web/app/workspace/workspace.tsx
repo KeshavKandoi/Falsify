@@ -72,7 +72,7 @@ export default function Workspace({ initialView }: { initialView?: string }) {
   const [repository, setRepository] = useState<Repository>();
   const [capability, setCapability] = useState(false);
   const [workspaceMode, setWorkspaceMode] = useState("local");
-  const [providers, setProviders] = useState({ sie: false, ollama: false });
+  const [providers, setProviders] = useState({ sie: false, ollama: false, docker: "Checking…", fixture_execution: false });
   const [requirements, setRequirements] = useState<z.infer<typeof requirementSchema>>();
   const [source, setSource] = useState("");
   const [document, setDocument] = useState<z.infer<typeof fileSchema>>();
@@ -99,11 +99,15 @@ export default function Workspace({ initialView }: { initialView?: string }) {
     api("demo/recorded", recordedSchema).then(setRecorded).catch((e: Error) => setError(e.message));
     api("capabilities", z.object({ fixture_execution: z.boolean(), mode: z.string() }))
       .then((v) => {
-        setCapability(v.fixture_execution);
         setWorkspaceMode(v.mode);
       })
       .catch(() => {});
-    api("providers", z.object({ sie: z.boolean(), ollama: z.boolean() })).then(setProviders).catch(() => {});
+    api("providers", z.object({ sie: z.boolean(), ollama: z.boolean(), docker: z.string(), fixture_execution: z.boolean() }))
+      .then((status) => {
+        setProviders(status);
+        setCapability(status.fixture_execution);
+      })
+      .catch(() => setProviders({ sie: false, ollama: false, docker: "Status unavailable", fixture_execution: false }));
     api("audits", z.array(jobSchema)).then(setHistory).catch(() => {});
     api("repositories", z.array(repoSchema))
       .then(async (items) => {
@@ -285,7 +289,7 @@ export default function Workspace({ initialView }: { initialView?: string }) {
         <div className="nc-head-actions">
           <span className="nc-runtime-pill">
             <i aria-hidden="true" />
-            {capability ? "Local workspace" : "Recorded mode"}
+            {workspaceMode === "local" ? "Local workspace" : "Recorded mode"}
           </span>
           <Link className="nc-home-link" href="/">
             Landing
@@ -758,13 +762,17 @@ export default function Workspace({ initialView }: { initialView?: string }) {
             </>
           )}
           <div className="providers">
-            <strong>Inference providers</strong>
+            <strong>Local capabilities</strong>
             <span>
               <i className={providers.sie ? "available" : ""} /> Superlinked SIE{" "}
               <small>{providers.sie ? "Available" : "Unavailable"}</small>
             </span>
             <span>
               <i className={providers.ollama ? "available" : ""} /> Ollama <small>{providers.ollama ? "Available" : "Unavailable"}</small>
+            </span>
+            <span>
+              <i className={providers.docker === "ready" ? "available" : ""} /> Docker
+              <small>{providers.fixture_execution ? "Fixture execution ready" : providers.docker === "ready" ? "Fixture execution disabled" : providers.docker}</small>
             </span>
           </div>
           <div className="nc-boundary-foot">

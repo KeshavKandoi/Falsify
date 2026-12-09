@@ -4,4 +4,4 @@ Public GitHub snapshots use fixed GitHub HTTPS endpoints, a resolved commit, a b
 
 Local fixture jobs use the existing no-network Docker replay configuration. Web job creation requires a reviewed contract belonging to the same local session and repository revision. Local evidence and exports are owner-scoped. Session deletion removes its stored repositories, reports and events. The configured web origin and custom request header gate cookie-authenticated mutations.
 
-Run the local service on loopback. Hosted mode exposes only recorded evidence and benchmarks. The public API has no Docker socket, private-repository integration, OAuth, or arbitrary repository execution. Local Docker isolation is scoped to fixture verification. Public multi-tenant execution requires an independent, hardened worker service.
+Run the local service on loopback. The local Compose profile exposes recorded evidence and benchmarks. Its API has no Docker socket mount. Local Docker isolation is scoped to bundled fixture verification.
