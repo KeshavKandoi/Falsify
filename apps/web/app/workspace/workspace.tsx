@@ -7,7 +7,6 @@ import { z } from "zod";
 import { api, codeValue, eventSchema, jobSchema, label, recordedSchema, repoSchema, requirementSchema, resultsSchema } from "../client";
 import { Code, Evidence } from "../ui";
 import { Benchmarks, Graph, Mutations, mutants } from "./analytics";
-import DiscShowcase from "./disc-showcase";
 import FluidHero from "./fluid-hero";
 import "./noctura.css";
 
@@ -316,16 +315,6 @@ export default function Workspace({ initialView }: { initialView?: string }) {
             wordmark="FALSIFY"
           />
           <MarqueeStrip />
-          <DiscShowcase
-            activeFixture={repository?.fixture}
-            repositoryName={repository?.name}
-            revisionLabel={revisionLabel}
-            evidenceMode={evidenceModeLabel}
-            outcomeLabel={outcomeSummary}
-            canLoadFixture={workspaceMode === "local"}
-            busy={busy}
-            onSelectFixture={(fixtureKey) => void connectRepository({ fixture: fixtureKey })}
-          />
         </>
       )}
 
