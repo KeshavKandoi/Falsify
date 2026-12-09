@@ -1,0 +1,179 @@
+{
+  "previous": {
+    "killed": 1,
+    "tested": 4,
+    "score": 0.25
+  },
+  "same_four_after": {
+    "killed": 3,
+    "tested": 4,
+    "statuses": [
+      "KILLED",
+      "EQUIVALENT_WITHIN_MODEL",
+      "KILLED",
+      "KILLED"
+    ]
+  },
+  "expanded_after": {
+    "baseline_revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+    "eligible": [
+      "wallet.withdraw_correct"
+    ],
+    "mutants": [
+      {
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+        "target": "wallet.withdraw_correct",
+        "line": 11,
+        "operator": "Not",
+        "source_hash": "263955bdf303d68c56192ad3077d0133f6f4a04716aa6f93c76830cf864f58ef",
+        "id": "MUTANT-178ee95d4dd46ec298856bc3",
+        "file": "wallet.py",
+        "before": "if amount <= 0 or amount > balance:\n    return balance",
+        "after": "if not (amount <= 0 or amount > balance):\n    return balance",
+        "requirements": [
+          "6d31d95790900505",
+          "f095eeb3a357ab17",
+          "1dbd3a9872243802"
+        ],
+        "status": "KILLED",
+        "priority": 8,
+        "killed_by": [
+          "1dbd3a9872243802",
+          "6d31d95790900505",
+          "f095eeb3a357ab17"
+        ],
+        "explanation": null,
+        "missing_invariant_suggestion": null,
+        "bounded": false
+      },
+      {
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+        "target": "wallet.withdraw_correct",
+        "line": 11,
+        "operator": "Lt",
+        "source_hash": "5a08ca218c5c4db7f5debee699a6c941017cb6f54f8610988ccabad7b8781685",
+        "id": "MUTANT-fa01c0769ee6ab084255fc0a",
+        "file": "wallet.py",
+        "before": "amount <= 0",
+        "after": "amount < 0",
+        "requirements": [
+          "6d31d95790900505",
+          "f095eeb3a357ab17",
+          "1dbd3a9872243802"
+        ],
+        "status": "EQUIVALENT_WITHIN_MODEL",
+        "priority": 5,
+        "killed_by": [],
+        "explanation": "No observable difference across modeled paths in the reviewed domains.",
+        "missing_invariant_suggestion": null,
+        "bounded": false
+      },
+      {
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+        "target": "wallet.withdraw_correct",
+        "line": 13,
+        "operator": "Add",
+        "source_hash": "f9232dfc6cb73022fe5dd6e21dfa4067f11d9819dd9f81729fb8b31b3e131c58",
+        "id": "MUTANT-a6599243b62ae1c5d3389e71",
+        "file": "wallet.py",
+        "before": "balance - amount",
+        "after": "balance + amount",
+        "requirements": [
+          "6d31d95790900505",
+          "f095eeb3a357ab17",
+          "1dbd3a9872243802"
+        ],
+        "status": "KILLED",
+        "priority": 4,
+        "killed_by": [
+          "f095eeb3a357ab17"
+        ],
+        "explanation": null,
+        "missing_invariant_suggestion": null,
+        "bounded": false
+      },
+      {
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+        "target": "wallet.withdraw_correct",
+        "line": 11,
+        "operator": "GtE",
+        "source_hash": "6c2022f975e02986716bb7d63c6052f6e227de9b9139ae86a2e3c56a692a9b09",
+        "id": "MUTANT-a2ffb33bc9434f195bd93526",
+        "file": "wallet.py",
+        "before": "amount > balance",
+        "after": "amount >= balance",
+        "requirements": [
+          "6d31d95790900505",
+          "f095eeb3a357ab17",
+          "1dbd3a9872243802"
+        ],
+        "status": "KILLED",
+        "priority": 4,
+        "killed_by": [
+          "f095eeb3a357ab17"
+        ],
+        "explanation": null,
+        "missing_invariant_suggestion": null,
+        "bounded": false
+      },
+      {
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+        "target": "wallet.withdraw_correct",
+        "line": 11,
+        "operator": "Constant",
+        "source_hash": "03f3c38ae1f62333114ed90227b1dd6d8f4f904a612990fa539e20affa28b3dc",
+        "id": "MUTANT-f1424f208b419f0df4d08f73",
+        "file": "wallet.py",
+        "before": "0",
+        "after": "1",
+        "requirements": [
+          "6d31d95790900505",
+          "f095eeb3a357ab17",
+          "1dbd3a9872243802"
+        ],
+        "status": "KILLED",
+        "priority": 3,
+        "killed_by": [
+          "f095eeb3a357ab17"
+        ],
+        "explanation": null,
+        "missing_invariant_suggestion": null,
+        "bounded": false
+      }
+    ],
+    "requirement_coverage": {
+      "6d31d95790900505": {
+        "target": "wallet.withdraw_correct",
+        "requirement": "amount <= 0 or amount > balance implies result == balance",
+        "source": "README.md",
+        "line": 27,
+        "mutants_checked": 5,
+        "mutants_killed": 1
+      },
+      "f095eeb3a357ab17": {
+        "target": "wallet.withdraw_correct",
+        "requirement": "amount > 0 and amount <= balance implies result == balance - amount",
+        "source": "README.md",
+        "line": 28,
+        "mutants_checked": 5,
+        "mutants_killed": 4
+      },
+      "1dbd3a9872243802": {
+        "target": "wallet.withdraw_correct",
+        "requirement": "result >= 0",
+        "source": "README.md",
+        "line": 29,
+        "mutants_checked": 5,
+        "mutants_killed": 1
+      }
+    },
+    "status_counts": {
+      "EQUIVALENT_WITHIN_MODEL": 1,
+      "KILLED": 4
+    },
+    "killed": 4,
+    "denominator": 4,
+    "excluded": 1,
+    "mutation_score": 1.0
+  }
+}

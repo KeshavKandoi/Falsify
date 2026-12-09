@@ -1,0 +1,8 @@
+contract wallet.withdraw:
+  input balance: int
+  input amount: int
+  result int
+  domain balance >= 0
+  ensures amount <= 0 or amount > balance implies result == balance
+  ensures amount > 0 and amount <= balance implies result == balance - amount
+  ensures result >= 0

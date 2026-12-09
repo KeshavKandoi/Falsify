@@ -11,7 +11,10 @@ from pathlib import Path
 from typing import Any
 
 from .audit import Config, run
-from .repository import Symbol, index, ingest
+from .contracts import Contract, compile_contract
+from .equivalence import difference
+from .inference import words
+from .repository import Source, Symbol, discover, index, ingest
 from .store import digest
 
 OPERATORS: dict[type, type] = {
@@ -104,7 +107,28 @@ def check_mutants(
     for row in baseline["requirements"]:
         if row["status"] not in accepted:
             eligible.pop(row.get("target"), None)
+    contracts: dict[str, list[Contract]] = {}
+    for _, line, raw in discover(sources):
+        try:
+            contract = compile_contract(raw, line)
+        except ValueError:
+            continue
+        name = f"{contract.module}.{contract.function}"
+        contracts.setdefault(name, []).append(contract)
     results: list[dict[str, Any]] = []
+    coverage = {
+        row["id"]: {
+            "target": row["target"],
+            "requirement": row["requirement"],
+            "source": row["source"],
+            "line": row["line"],
+            "mutants_checked": 0,
+            "mutants_killed": 0,
+        }
+        for row in baseline["requirements"]
+        if row.get("target") in eligible
+    }
+
     result: dict[str, Any] = {
         "baseline_revision": baseline["revision"],
         "eligible": sorted(eligible),
@@ -112,7 +136,16 @@ def check_mutants(
     }
     for symbol_name, requirements in eligible.items():
         symbol = symbols[symbol_name]
-        for mutation in mutations(symbol):
+
+        def relevance(mutation: Mutation, requirement_ids: list[str] = requirements) -> int:
+            names = words(mutation.before) | words(mutation.after)
+            return sum(
+                len(words(coverage[requirement]["requirement"]) & names)
+                for requirement in requirement_ids
+            )
+
+        variants = sorted(mutations(symbol), key=lambda variant: -relevance(variant))
+        for mutation in variants:
             remaining = deadline - time.monotonic()
             if len(results) >= maximum or remaining < 0.5:
                 break
@@ -137,6 +170,17 @@ def check_mutants(
                     Config(strategy="fixed", timeout=min(remaining, 15)),
                     target_filter=symbol_name,
                 )
+            checked = [
+                row
+                for row in record["requirements"]
+                if row.get("id") in requirements and row.get("target") == symbol_name
+            ]
+            killed_by = sorted(
+                {row["id"] for row in checked if row["status"] == "CONFIRMED_VIOLATION"}
+            )
+            for row in checked:
+                coverage[row["id"]]["mutants_checked"] += 1
+                coverage[row["id"]]["mutants_killed"] += row["id"] in killed_by
             statuses = {
                 row["status"]
                 for row in record["requirements"]
@@ -152,6 +196,42 @@ def check_mutants(
                 status = "EXECUTION_ERROR"
             else:
                 status = "INVALID"
+            explanation = None
+            suggestion = None
+            if status == "SURVIVED":
+                source = Source(symbol.source.path, digest(mutation.source), mutation.source)
+                mutated, _ = index([source])
+                equivalence, witness = difference(
+                    symbol,
+                    mutated[symbol_name],
+                    contracts[symbol_name],
+                    min(deadline, time.monotonic() + 1),
+                )
+                if equivalence == "EQUIVALENT":
+                    status = "EQUIVALENT_WITHIN_MODEL"
+                    explanation = (
+                        "No observable difference across modeled paths in the reviewed domains."
+                    )
+                elif equivalence == "UNKNOWN":
+                    status = "SUSPECTED_EQUIVALENT"
+                    explanation = "Equivalence is unresolved within the model or analysis budget."
+                else:
+                    explanation = "The modeled return or exception differs without violating an existing invariant."
+                    assert witness is not None
+                    condition = " and ".join(
+                        f"{name} == {value!r}" for name, value in witness["inputs"].items()
+                    )
+                    expected = witness["original"]
+                    proposed = None
+                    if type(expected) in {bool, int, str}:
+                        obligation = f"result == {expected!r}"
+                        proposed = f"{condition} implies {obligation}" if condition else obligation
+                    suggestion = {
+                        "approved": False,
+                        "witness": witness,
+                        "candidate_predicate": proposed,
+                        "review": "Check the documented intent before adopting a predicate derived from the original implementation.",
+                    }
             results.append(
                 {
                     **identity,
@@ -161,11 +241,22 @@ def check_mutants(
                     "after": mutation.after,
                     "requirements": requirements,
                     "status": status,
+                    "priority": relevance(mutation),
+                    "killed_by": killed_by,
+                    "explanation": explanation,
+                    "missing_invariant_suggestion": suggestion,
                     "bounded": "NO_COUNTEREXAMPLE_FOUND" in statuses,
                 }
             )
     killed = sum(row["status"] == "KILLED" for row in results)
-    denominator = sum(row["status"] in {"KILLED", "SURVIVED"} for row in results)
+    denominator = sum(
+        row["status"] in {"KILLED", "SURVIVED", "SUSPECTED_EQUIVALENT"} for row in results
+    )
+    result["requirement_coverage"] = coverage
+    result["status_counts"] = {
+        status: sum(row["status"] == status for row in results)
+        for status in sorted({row["status"] for row in results})
+    }
     result.update(
         killed=killed,
         denominator=denominator,

@@ -43,6 +43,12 @@ console = Console(highlight=False)
 errors = Console(stderr=True, markup=False)
 
 
+class Investigation(StrEnum):
+    HYBRID = "hybrid"
+    LEXICAL = "lexical"
+    SEMANTIC = "semantic"
+
+
 class Strategy(StrEnum):
     ADAPTIVE = "adaptive"
     FIXED = "fixed"
@@ -128,6 +134,7 @@ def audit(
     trusted_local: bool = False,
     ollama: bool = False,
     contracts: str | None = None,
+    investigation: Investigation = Investigation.HYBRID,
     max_targets: Annotated[int | None, typer.Option(min=1, max=128)] = None,
     output: Path | None = None,
     json_output: Annotated[bool, typer.Option("--json")] = False,
@@ -148,6 +155,7 @@ def audit(
                 trusted_local,
                 ollama,
                 max_targets,
+                investigation,
             ),
             contract_source=contracts,
         )

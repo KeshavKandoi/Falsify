@@ -1,0 +1,11 @@
+{
+  "provider": "ollama",
+  "capability": "draft_contract",
+  "model": "qwen2.5-coder:7b",
+  "seconds": 5.246548291997897,
+  "requirement": "An invalid withdrawal leaves the wallet balance unchanged. A withdrawal is invalid when its amount is zero, negative, or greater than the balance.",
+  "contract": "contract wallet.withdraw:\ninput balance: int\ninput amount: int\nresult int\nensures amount == 0 implies result == balance\nensures amount < 0 implies result == balance\nensures amount > balance implies result == balance",
+  "target": "wallet.withdraw",
+  "approved": false,
+  "status": "UNVERIFIED"
+}

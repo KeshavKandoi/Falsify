@@ -61,3 +61,41 @@ def load(output: Path, case_id: str | None = None) -> dict[str, Any]:
     if case_id is not None and f"CASE-{digest(record)}" != case_id:
         raise ValueError("Evidence hash mismatch")
     return dict(record)
+
+
+def investigation_history(output: Path, repository: str, revision: str) -> dict[str, Any]:
+    """Summarize comparable prior audits of the same source snapshot."""
+    from .investigation import History
+
+    if not (output / "history.sqlite3").is_file():
+        return {}
+    totals: dict[str, list[Any]] = {}
+    with closing(connect(output)) as db:
+        records = db.execute(
+            "SELECT record FROM runs WHERE json_extract(record, '$.revision') = ? "
+            "AND json_extract(record, '$.repository') = ?",
+            (revision, repository),
+        )
+        for (raw,) in records:
+            seen: set[str] = set()
+            for row in json.loads(raw)["requirements"]:
+                if "investigation_order" not in row:
+                    continue
+                target = row["target"]
+                item = totals.setdefault(target, [0, 0, 0, set()])
+                if target not in seen:
+                    item[0] += 1
+                    seen.add(target)
+                status = row["status"]
+                item[1] += status == "CONFIRMED_VIOLATION"
+                item[2] += status in {"INCONCLUSIVE", "UNSUPPORTED"}
+                if status in {
+                    "CONFIRMED_VIOLATION",
+                    "VERIFIED_WITHIN_MODEL",
+                    "NO_COUNTEREXAMPLE_FOUND",
+                }:
+                    item[3].add(row["id"])
+    return {
+        key: History(value[0], value[1], value[2], frozenset(value[3]))
+        for key, value in totals.items()
+    }

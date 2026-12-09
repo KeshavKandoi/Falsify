@@ -13,3 +13,5 @@ uv run --no-sync falsify benchmark --sie --ollama --mutation --output .falsify
 ```
 
 Synthetic fixtures support regression and controlled comparison. They provide no estimate of general performance on production repositories. A retrieval score measures candidate ordering, not defect detection. This graph ablation has limited coverage because most target definitions are intentionally standalone.
+
+The held-out investigation comparison gives each policy two rounds of one target slot per fixture. Each starts with fresh history. Rank-only policies preserve their rankings between rounds. Hybrid uses the first round's evidence to visit less-tested bindings in the second. The comparison measures scheduling under identical slot budgets and uses the same adaptive verifier in every arm. Ground-truth labels score only the resulting confirmations.

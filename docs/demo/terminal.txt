@@ -1,0 +1,19 @@
+FALSIFY  Don't review code. Challenge it.
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement                                   ┃ Strategy ┃ Result                ┃ Case                                          ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ amount <= 0 or amount > balance implies       │ symbolic │ CONFIRMED_VIOLATION   │ CASE-0195e29d152e00e206023a56e6c2a3ca25188b3… │
+│ result == balance                             │          │                       │                                               │
+│ amount > 0 and amount <= balance implies      │ symbolic │ VERIFIED_WITHIN_MODEL │                                               │
+│ result == balance - amount                    │          │                       │                                               │
+│ result >= 0                                   │ symbolic │ VERIFIED_WITHIN_MODEL │                                               │
+│ amount <= 0 or amount > balance implies       │ symbolic │ VERIFIED_WITHIN_MODEL │                                               │
+│ result == balance                             │          │                       │                                               │
+│ amount > 0 and amount <= balance implies      │ symbolic │ VERIFIED_WITHIN_MODEL │                                               │
+│ result == balance - amount                    │          │                       │                                               │
+│ result >= 0                                   │ symbolic │ VERIFIED_WITHIN_MODEL │                                               │
+└───────────────────────────────────────────────┴──────────┴───────────────────────┴───────────────────────────────────────────────┘
+Inference: 12 successful requests, 0.34s
+Ollama draft: qwen2.5-coder:7b (5.25s), awaiting review
+{'balance': 0, 'amount': -1} returned 1
+falsify reproduce CASE-0195e29d152e00e206023a56e6c2a3ca25188b309529a7a2c8b737ba4dc6653b --output '.falsify/live'

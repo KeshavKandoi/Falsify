@@ -41,7 +41,9 @@ def test_ranking_changes_selected_targets_under_budget(tmp_path, monkeypatch):
 
     monkeypatch.setattr(audit, "semantic_rank", rank)
     record = run(
-        FIXTURES / "wallet", tmp_path, Config(offline=False, trusted_local=True, max_targets=1)
+        FIXTURES / "wallet",
+        tmp_path,
+        Config(offline=False, trusted_local=True, max_targets=1, investigation="semantic"),
     )
     by_target = {row["target"]: row["status"] for row in record["requirements"]}
     assert by_target["wallet.withdraw_correct"] == "VERIFIED_WITHIN_MODEL"
@@ -90,3 +92,23 @@ def test_generated_sequence_regression_fails_at_assertion(tmp_path):
     )
     assert completed.returncode == 1
     assert "AssertionError" in completed.stdout
+
+
+def test_exploration_uses_prior_run_and_visits_the_deferred_wallet(tmp_path):
+    root = FIXTURES / "wallet"
+    config = Config(trusted_local=True, max_targets=1)
+    first = run(root, tmp_path, config)
+    second = run(root, tmp_path, config)
+    assert first["investigation"][0]["target"] != second["investigation"][0]["target"]
+    assert second["investigation"][0]["selection"] == "exploration"
+    assert any(
+        row["status"] == "CONFIRMED_VIOLATION"
+        for row in first["requirements"] + second["requirements"]
+    )
+
+
+def test_adaptive_recovers_from_a_path_count_limit(tmp_path):
+    root = FIXTURES / "suite" / "development" / "order_workflow"
+    report = run(root, tmp_path, Config(max_paths=2, trusted_local=True))
+    assert any(item.get("recovery") for item in report["requirements"])
+    assert any(item["status"] == "CONFIRMED_VIOLATION" for item in report["requirements"])

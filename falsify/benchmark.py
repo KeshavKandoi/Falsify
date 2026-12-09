@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -185,6 +186,74 @@ def local_review(fixtures: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def budgeted_investigations(fixtures: list[dict[str, Any]], sie: bool) -> dict[str, Any]:
+    """Two rounds of one target per fixture, with fresh history for each policy."""
+    results = {}
+    for policy in ("lexical", "semantic", "hybrid"):
+        if policy == "semantic" and not sie:
+            continue
+        with tempfile.TemporaryDirectory(prefix="falsify-investigation-benchmark-") as directory:
+            records = []
+            defects: set[str] = set()
+            selected: set[str] = set()
+            started = time.monotonic()
+            for round_number in (1, 2):
+                for fixture in fixtures:
+                    root = FIXTURES / "suite" / fixture["split"] / fixture["fixture"]
+                    report = run(
+                        root,
+                        Path(directory) / fixture["fixture"],
+                        Config(
+                            offline=not sie, trusted_local=True, max_targets=1, investigation=policy
+                        ),
+                    )
+                    used = report["investigation"]
+                    selected.update(item["target"] for item in used)
+                    confirmed = {
+                        row["target"]
+                        for row in report["requirements"]
+                        if row["status"] == "CONFIRMED_VIOLATION"
+                    }
+                    defects.update(confirmed)
+                    records.append(
+                        {
+                            "round": round_number,
+                            "fixture": fixture["fixture"],
+                            "targets": used,
+                            "confirmed": sorted(confirmed),
+                            "inference_errors": sum(
+                                event.get("status") == "ERROR" for event in report["inference"]
+                            ),
+                        }
+                    )
+            actual = {
+                name
+                for fixture in fixtures
+                for name, fault in fixture["implementations"].items()
+                if fault
+            }
+            results[policy] = {
+                "slots_per_round": len(fixtures),
+                "rounds": 2,
+                "used_slots": sum(len(record["targets"]) for record in records),
+                "distinct_targets": len(selected),
+                "first_round_defects": len(
+                    {
+                        name
+                        for record in records
+                        if record["round"] == 1
+                        for name in record["confirmed"]
+                        if name in actual
+                    }
+                ),
+                "defects_found": len(defects & actual),
+                "false_positives": len(defects - actual),
+                "seconds": time.monotonic() - started,
+                "investigations": records,
+            }
+    return results
+
+
 def measure(
     output: Path,
     *,
@@ -208,11 +277,13 @@ def measure(
             },
             "retrieval": asyncio.run(retrieval(subset, sie)),
         }
+        if split == "heldout":
+            result["splits"][split]["budgeted_investigation"] = budgeted_investigations(subset, sie)
         if ollama:
             result["splits"][split]["local_llm_review"] = local_review(subset)
     if mutation:
         result["mutation"] = check_mutants(
-            FIXTURES / "wallet", output / "benchmark" / "mutation", 4, 60
+            FIXTURES / "wallet", output / "benchmark" / "mutation", 5, 60
         )
     for enabled, label in [
         (sie, "live SIE retrieval"),

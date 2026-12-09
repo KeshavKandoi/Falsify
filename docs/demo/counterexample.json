@@ -1,0 +1,15 @@
+{
+  "source": "falsify/fixtures/wallet/README.md",
+  "requirement": "amount <= 0 or amount > balance implies result == balance",
+  "requirement_id": "7de754b6b5be70fd",
+  "target": "wallet.withdraw",
+  "inputs": {
+    "balance": 0,
+    "amount": -1
+  },
+  "expected_result": 0,
+  "actual_result": 1,
+  "replayed": true,
+  "snapshot_digest": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+  "recorded_case": "CASE-0195e29d152e00e206023a56e6c2a3ca25188b309529a7a2c8b737ba4dc6653b"
+}

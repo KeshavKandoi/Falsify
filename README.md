@@ -1,5 +1,7 @@
 # Falsify
 
+[![Checks](https://github.com/KeshavKandoi/Falsify/actions/workflows/ci.yml/badge.svg)](https://github.com/KeshavKandoi/Falsify/actions/workflows/ci.yml)
+
 **Don't review code. Challenge it.**
 
 Falsify turns reviewed behavioral specifications into verification jobs. It searches for counterexamples with Z3, boundary analysis, and Hypothesis, then replays candidate failures in independent Python processes before reporting a confirmed violation. The default live demo uses local Ollama for an unreviewed draft, Superlinked SIE for semantic investigation order, and Docker for execution and replay.
@@ -28,6 +30,8 @@ With both services running, use a second terminal.
 ```sh
 uv run --no-sync falsify doctor
 uv run --no-sync falsify demo --output .falsify/live
+# Or run the demo and replay its new case in one command.
+./scripts/reproduce-demo.sh
 ```
 
 The live demo saves the Ollama draft, SIE requests and rankings, audited requirements, and an additional independent replay in `.falsify/live/live-demo.json`. The draft is displayed as unreviewed. Verification uses the bundled wallet contract and prints a replay command. A successful demo returns exit code 1 because it finds a real violation. The faulty withdrawal credits one unit after an invalid request of `-1` from a balance of zero.
@@ -43,7 +47,7 @@ falsify extract ./repository --prose --sie
 falsify propose ./repository --source README.md --target wallet.withdraw
 falsify compile ./repository
 falsify audit ./repository --offline --json
-falsify audit ./repository --sie --max-targets 3
+falsify audit ./repository --sie --investigation hybrid --max-targets 3
 falsify reproduce CASE-... --output .falsify
 falsify mutate ./repository --target wallet.withdraw --max-mutants 4
 falsify report --format sarif
@@ -63,6 +67,7 @@ contract wallet.withdraw:
   result int
   domain balance >= 0
   ensures amount <= 0 or amount > balance implies result == balance
+  ensures amount > 0 and amount <= balance implies result == balance - amount
   ensures result >= 0
 ```
 
@@ -100,17 +105,29 @@ flowchart LR
 
 The scheduler uses input types, path counts, requirement classification, and verification feedback. It lowers the priority of strategies with inconclusive outcomes and can move from boundary or property testing to symbolic analysis. The fixed mixed mode uses the same tools in a fixed order. `VERIFIED_WITHIN_MODEL` is reserved for a completed symbolic proof under the specified assumptions. Bounded sequence checks and property checks report `NO_COUNTEREXAMPLE_FOUND` when they find no witness.
 
-Superlinked SIE embeds a bounded candidate set, fuses semantic and lexical rankings, then reranks the shortlist. The ranking determines which symbols receive investigation slots when a target budget is specified. Reviewed bindings still determine which function a particular contract applies to. SIE entity extraction for prose proposals is optional and requires a server with the configured extraction model. [Superlinked SDK](https://superlinked.com/docs/integrations)
+Superlinked SIE embeds a bounded candidate set, fuses semantic and lexical rankings, then reranks the shortlist. Hybrid investigation combines lexical and SIE ranks, explicit bindings, branch complexity, requirement coverage, and results from earlier audits of the same source snapshot. It reserves bounded slots for least-visited targets. Use the same evidence directory across rounds so the scheduler can use its history. Lexical and semantic modes expose the two rank-only comparisons. Reviewed bindings determine which function a contract applies to. SIE entity extraction for prose proposals is optional and requires a server with the configured extraction model. [Superlinked SDK](https://superlinked.com/docs/integrations)
 
 Ollama returns a schema-constrained draft anchored to a verbatim requirement quote. Falsify parses the draft with the same DSL compiler as reviewed specifications. A draft cannot edit, replace, or weaken an existing contract. Users must explicitly review and author the spec they want to audit. [Ollama generation API](https://docs.ollama.com/api/generate)
 
-Mutation testing first checks the baseline and mutates one AST site at a time in disposable workspaces. Reviewed obligations determine whether a mutant is killed. Sequence-based survivors represent bounded evidence. The score records killed, survived and excluded mutants.
+Mutation testing first checks the baseline and mutates one AST site at a time in disposable workspaces. Reviewed obligations determine whether a mutant is killed. Sequence-based survivors represent bounded evidence. The report records each requirement's checked and killed mutants, modeled equivalent cases, and unresolved equivalence cases. A surviving behavioral difference can suggest a witness-specific predicate for review. Proven equivalents are excluded from the denominator. Suspected equivalents remain counted until resolved.
 
 ## Benchmark and evidence
 
 The benchmark contains 21 pairs across separate development and held-out splits, covering arithmetic, bounds, state transitions, duplicate actions, refunds, inventory, permission decisions, idempotency, validation, rollback, and exceptions. Each verifier sees the source and contracts, while ground-truth labels remain in the scorer. The [benchmark methodology](benchmarks/README.md) explains the fixed mixed and embedding-only ablations.
 
-The [recorded benchmark](benchmarks/live-results.json) found all 21 injected defects using either adaptive or fixed mixed verification. All 21 cases replayed from stored evidence and neither mode flagged any of the 21 correct implementations. Symbolic-only verification found 12 of 21 defects and marked 18 sequence requirements unsupported. Qwen review found 15 of 21 defects with six false positives. On held-out retrieval, Recall@5 rose from 86.4% for lexical retrieval to 95.5% for SIE embedding fusion, and MRR@6 rose from 0.924 to 1.000. The reranker raised development Recall@5 from 80% to 90%. Held-out Recall@5 and MRR@6 were identical with and without reranking. The held-out scheduler ablation found equal recall and precision for adaptive and fixed mixed modes. The wallet contract mutation smoke run killed one of four mutants. The [one-target budget test](benchmarks/ranking-budget.json) records a case where semantic ordering deferred the faulty function.
+The [recorded benchmark](benchmarks/live-results.json) found all 21 injected defects with adaptive and fixed mixed verification. All 21 cases replayed and neither mode flagged any of the 21 correct implementations. Symbolic-only verification found 12 of 21 defects. Qwen review found 15 of 21 with six false positives.
+
+| Held-out scheduling policy | Round 1 defects | Defects after two rounds | Target slots used |
+| --- | ---: | ---: | ---: |
+| Lexical | 6 | 6 | 22 |
+| SIE rank only | 4 | 4 | 22 |
+| Hybrid with exploration | 4 | 11 | 22 |
+
+Each round uses one slot per held-out fixture and the same verification strategies. Rank-only policies revisit the same functions. Hybrid uses the second round to explore previously deferred targets. The comparison shows a benefit over repeated rank-only scheduling on these fixtures. Held-out Recall@5 for code retrieval was 86.4% lexical and 95.5% with SIE embedding fusion, unchanged by adding the reranker. Development Recall@5 rose from 80% to 90% with reranking.
+
+The [wallet mutation comparison](benchmarks/mutation-readiness.json) went from **1 of 4 killed** to **3 of the same 4 killed** after documenting exact successful debits. The fourth was proven equivalent within the reviewed model. In the expanded five-mutant run, Falsify killed all four eligible mutants and excluded the one equivalent mutant.
+
+See the [fixture specification review](docs/specification-review.md), [live demo evidence](docs/demo/README.md), and [0.1.0 release notes](RELEASE_NOTES.md).
 
 Each confirmation stores the source manifest, concrete input or operation trace, observed output, requirement location, and executable regression. Replay checks the content hash and the repository revision. Generated tests go under the evidence directory, outside the target repository by default.
 

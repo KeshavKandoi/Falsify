@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import asyncio
 import os
 import platform
@@ -21,11 +22,12 @@ from .inference import (
     lexical_candidates,
     semantic_rank,
 )
+from .investigation import History, Target, plan
 from .model import paths_for
 from .repository import Source, Symbol, discover, index, ingest
 from .search import search
 from .stateful import first_violation
-from .store import digest, save
+from .store import digest, investigation_history, save
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,8 @@ class Config:
     trusted_local: bool = False
     ollama: bool = False
     max_targets: int | None = None
+    investigation: str = "hybrid"
+    use_history: bool = True
 
 
 def manifest(sources: list[Source]) -> dict[str, str]:
@@ -162,7 +166,7 @@ def run(
     }
     rows = report["requirements"]
     cases = []
-    jobs = []
+    jobs: list[tuple[int, Symbol, Contract, Clause, dict[str, Any]]] = []
     for source, line, raw in specifications:
         try:
             contract = compile_contract(raw, line)
@@ -194,7 +198,7 @@ def run(
                 continue
             candidates = lexical_candidates(clause.text, target, symbols, graph)
             ranked = candidates
-            if not config.offline:
+            if not config.offline and config.investigation != "lexical":
                 try:
                     ranked, events = asyncio.run(
                         semantic_rank(
@@ -212,6 +216,7 @@ def run(
                     continue
             row.update(
                 candidates=ranked,
+                lexical_candidates=candidates,
                 implementation=symbol.source.path,
                 implementation_line=symbol.node.lineno,
             )
@@ -220,24 +225,79 @@ def run(
 
     if len(rows) > 256:
         raise ValueError("Audit exceeded 256 requirements")
-    selected: dict[str, int] = {}
+    history = (
+        investigation_history(output, str(root), report["revision"]) if config.use_history else {}
+    )
+    grouped = defaultdict(list)
+    for job in jobs:
+        grouped[job[1].name].append(job)
+    targets = [
+        Target(
+            group[0][1],
+            frozenset(job[3].id for job in group),
+            tuple(
+                job[4]["lexical_candidates"].index(name) + 1
+                if name in job[4]["lexical_candidates"]
+                else len(job[4]["lexical_candidates"]) + 1
+                for job in group
+            ),
+            tuple(job[0] + 1 for job in group),
+            history.get(name, History()),
+        )
+        for name, group in grouped.items()
+    ]
+    order = plan(targets, config.investigation, config.max_targets)
+    selected = {name: (number, reason) for number, (name, reason) in enumerate(order, 1)}
+    report["investigation"] = [{"target": name, "selection": reason} for name, reason in order]
     feedback_by_target: dict[str, dict[str, int]] = defaultdict(dict)
-    for _, symbol, contract, clause, row in sorted(jobs, key=lambda job: job[0]):
-        if (
-            symbol.name not in selected
-            and config.max_targets is not None
-            and len(selected) >= config.max_targets
-        ):
+    for _, symbol, contract, clause, row in sorted(
+        jobs,
+        key=lambda job: selected.get(job[1].name, (len(selected) + 1, ""))[0],
+    ):
+        if symbol.name not in selected:
             row.update(status="INCONCLUSIVE", reason="Ranked investigation target budget exhausted")
             continue
-        row["investigation_order"] = selected.setdefault(symbol.name, len(selected) + 1)
+        row["investigation_order"], row["selection"] = selected[symbol.name]
         if time.monotonic() >= deadline:
             row.update(status="INCONCLUSIVE", reason="Audit budget exhausted")
             continue
-        try:
-            paths = paths_for(symbol, contract, config.max_paths)
-        except (ValueError, TypeError, SyntaxError) as exc:
-            row.update(status="UNSUPPORTED", reason=str(exc))
+        effective_paths = config.max_paths
+        recovery: list[dict[str, Any]] = []
+        path_error = None
+        while True:
+            try:
+                paths = paths_for(symbol, contract, effective_paths)
+                path_error = None
+                break
+            except (ValueError, TypeError, SyntaxError) as exc:
+                path_error = str(exc)
+            if (
+                config.strategy != "adaptive"
+                or "path budget" not in path_error
+                or effective_paths != config.max_paths
+                or effective_paths >= 256
+                or time.monotonic() >= deadline
+            ):
+                break
+            effective_paths = min(256, effective_paths * 2)
+            recovery.append({"action": "retry_path_model", "max_paths": effective_paths})
+        if path_error is not None:
+            nearby = set(graph.predecessors(symbol.name)) | set(graph.successors(symbol.name))
+            row.update(
+                status="INCONCLUSIVE" if "path budget" in path_error else "UNSUPPORTED",
+                reason=path_error,
+                diagnostics={
+                    "constructs": sorted(
+                        {
+                            type(node).__name__
+                            for node in ast.walk(symbol.node)
+                            if isinstance(node, (ast.stmt, ast.Call))
+                        }
+                    ),
+                    "related_functions": sorted(nearby)[:8],
+                    "recovery": recovery,
+                },
+            )
             continue
         category = None
         if config.ollama:
@@ -272,7 +332,27 @@ def run(
             category,
             feedback,
         )
-        row.update(status=outcome.status, events=outcome.events, symbolic_paths=len(paths))
+        if (
+            config.strategy == "adaptive"
+            and outcome.status == "INCONCLUSIVE"
+            and config.max_examples < 10000
+            and deadline - time.monotonic() > 0.25
+        ):
+            alternate = "stateful" if contract.sequence else "property"
+            larger = min(10000, config.max_examples * 2)
+            recovery.append(
+                {"action": "retry_bounded_search", "strategy": alternate, "max_examples": larger}
+            )
+            retry = search(symbol, contract, clause, paths, alternate, larger, deadline)
+            outcome.events.extend(retry.events)
+            if retry.inputs is not None:
+                outcome.status, outcome.inputs = retry.status, retry.inputs
+        row.update(
+            status=outcome.status,
+            events=outcome.events,
+            symbolic_paths=len(paths),
+            recovery=recovery,
+        )
         attempted = [event for event in outcome.events if event["strategy"] != "numeric_reduction"]
         for event in attempted:
             strategy = event["strategy"]
@@ -319,7 +399,7 @@ def run(
             "actual": results[0][1],
             "independent_runs": len(results),
             "environment": report["environment"],
-            "max_paths": config.max_paths,
+            "max_paths": effective_paths,
             "regression": regression(
                 contract, clause, outcome.inputs, f"{row['source']}:{clause.line}"
             ),

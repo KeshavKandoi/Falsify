@@ -16,9 +16,9 @@
           "reproduction_rate": 1.0,
           "unsupported_requirements": 8,
           "strategies": {
-            "symbolic": 20
+            "symbolic": 22
           },
-          "seconds": 0.5166252920025727
+          "seconds": 0.7148570000026666
         },
         "fixed": {
           "true_positives": 10,
@@ -32,10 +32,10 @@
           "reproduction_rate": 1.0,
           "unsupported_requirements": 0,
           "strategies": {
-            "symbolic": 12,
+            "symbolic": 14,
             "stateful": 8
           },
-          "seconds": 1.9587902499988559
+          "seconds": 1.9727118750015507
         },
         "adaptive": {
           "true_positives": 10,
@@ -49,10 +49,10 @@
           "reproduction_rate": 1.0,
           "unsupported_requirements": 0,
           "strategies": {
-            "symbolic": 12,
+            "symbolic": 14,
             "stateful": 8
           },
-          "seconds": 1.772842333997687
+          "seconds": 1.850672417000169
         }
       },
       "retrieval": {
@@ -83,14 +83,14 @@
             "query": "An invalid withdrawal must preserve the balance.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.2952556669988553,
+            "seconds": 0.043592375001026085,
             "candidates": 12
           },
           {
             "query": "An invalid withdrawal must preserve the balance.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.03851237500202842,
+            "seconds": 0.027189291999093257,
             "candidates": 6,
             "before": [
               "wallet_debit.process_a",
@@ -121,14 +121,14 @@
             "query": "A subscription must be active on the final valid day.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.0377957909986435,
+            "seconds": 0.03409987499981071,
             "candidates": 12
           },
           {
             "query": "A subscription must be active on the final valid day.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.022592957997403573,
+            "seconds": 0.021664083000359824,
             "candidates": 6,
             "before": [
               "subscription_limit.process_a",
@@ -159,14 +159,14 @@
             "query": "An order must enter dispatch only after confirmation.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.04226974999983213,
+            "seconds": 0.031967625000106636,
             "candidates": 12
           },
           {
             "query": "An order must enter dispatch only after confirmation.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.025930042000254616,
+            "seconds": 0.025183999998262152,
             "candidates": 6,
             "before": [
               "order_workflow.process_a",
@@ -197,14 +197,14 @@
             "query": "A duplicate capture must leave the capture count unchanged.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.0299200830013433,
+            "seconds": 0.02926258300067275,
             "candidates": 12
           },
           {
             "query": "A duplicate capture must leave the capture count unchanged.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.02136366600097972,
+            "seconds": 0.026167957999859937,
             "candidates": 6,
             "before": [
               "payment_capture.process_a",
@@ -235,14 +235,14 @@
             "query": "A refund beyond the remaining captured amount must preserve the remaining amount.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.03219741599968984,
+            "seconds": 0.029913792001025286,
             "candidates": 12
           },
           {
             "query": "A refund beyond the remaining captured amount must preserve the remaining amount.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.023034665999148274,
+            "seconds": 0.02480883300086134,
             "candidates": 6,
             "before": [
               "invoice_refund.process_a",
@@ -273,14 +273,14 @@
             "query": "Inventory must stay nonnegative after reservations.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.03961666699979105,
+            "seconds": 0.03769033400021726,
             "candidates": 12
           },
           {
             "query": "Inventory must stay nonnegative after reservations.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.022962582999753067,
+            "seconds": 0.02071283300028881,
             "candidates": 6,
             "before": [
               "coupon_validation.process_a",
@@ -311,14 +311,14 @@
             "query": "Only a document editor may publish a change.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.03225324999948498,
+            "seconds": 0.03109937499903026,
             "candidates": 12
           },
           {
             "query": "Only a document editor may publish a change.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.02436445800049114,
+            "seconds": 0.025669917002232978,
             "candidates": 6,
             "before": [
               "document_permission.process_a",
@@ -349,14 +349,14 @@
             "query": "Scheduling the same shipment repeatedly must preserve the assigned state.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.03220337499806192,
+            "seconds": 0.04173637499843608,
             "candidates": 12
           },
           {
             "query": "Scheduling the same shipment repeatedly must preserve the assigned state.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.02288816600048449,
+            "seconds": 0.0272509579990583,
             "candidates": 6,
             "before": [
               "shipment_retry.process_a",
@@ -387,14 +387,14 @@
             "query": "A rejected transfer must preserve the available funds.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.03444770799978869,
+            "seconds": 0.028948749997653067,
             "candidates": 12
           },
           {
             "query": "A rejected transfer must preserve the available funds.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.019721207998372847,
+            "seconds": 0.020316416001151083,
             "candidates": 6,
             "before": [
               "transfer_rollback.process_a",
@@ -425,14 +425,14 @@
             "query": "A discount must be positive and at most ninety percent.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.028260040999157354,
+            "seconds": 0.030498874999466352,
             "candidates": 12
           },
           {
             "query": "A discount must be positive and at most ninety percent.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.019970665998698678,
+            "seconds": 0.021213791998889064,
             "candidates": 6,
             "before": [
               "coupon_validation.process_a",
@@ -462,10 +462,10 @@
         ],
         "failures": [],
         "seconds": {
-          "lexical": 0.003464249995886348,
-          "lexical_with_graph": 0.002713666999625275,
-          "sie_embeddings": 0.6042197479946481,
-          "sie_reranked": 0.8455605359922629
+          "lexical": 0.0032012889969337266,
+          "lexical_with_graph": 0.002588456994999433,
+          "sie_embeddings": 0.3388099589974445,
+          "sie_reranked": 0.5789880409975012
         }
       },
       "local_llm_review": {
@@ -481,7 +481,7 @@
             "findings": [
               "wallet_debit.process_a"
             ],
-            "seconds": 2.619669583000359
+            "seconds": 5.469553208000434
           },
           {
             "model": "qwen2.5-coder:7b",
@@ -489,65 +489,65 @@
               "subscription_limit.process_a",
               "subscription_limit.process_b"
             ],
-            "seconds": 1.226368708001246
+            "seconds": 1.2882313750014873
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "order_workflow.process_a"
             ],
-            "seconds": 1.2467726249997213
+            "seconds": 1.4410240840006736
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [],
-            "seconds": 0.9292033329984406
+            "seconds": 0.9853618329980236
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "invoice_refund.process_a"
             ],
-            "seconds": 1.1219413329999952
+            "seconds": 1.2487476249989413
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "warehouse_stock.process_a"
             ],
-            "seconds": 1.0819366249997984
+            "seconds": 1.1429492090028361
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "document_permission.process_a"
             ],
-            "seconds": 0.9722006249976403
+            "seconds": 1.0123801250010729
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "shipment_retry.process_a"
             ],
-            "seconds": 1.085323833001894
+            "seconds": 1.130689749999874
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "transfer_rollback.process_a"
             ],
-            "seconds": 1.0131215000001248
+            "seconds": 1.0661184169985063
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "coupon_validation.process_b"
             ],
-            "seconds": 0.9531262919990695
+            "seconds": 1.0406449170004635
           }
         ],
         "failures": [],
-        "seconds": 12.276816041998245
+        "seconds": 15.862774291999813
       }
     },
     "heldout": {
@@ -566,7 +566,7 @@
           "strategies": {
             "symbolic": 22
           },
-          "seconds": 0.5709289579972392
+          "seconds": 0.6810233329997573
         },
         "fixed": {
           "true_positives": 11,
@@ -583,7 +583,7 @@
             "symbolic": 12,
             "stateful": 10
           },
-          "seconds": 2.1065798749987152
+          "seconds": 2.3993430840018846
         },
         "adaptive": {
           "true_positives": 11,
@@ -602,7 +602,7 @@
             "boundary": 2,
             "property": 1
           },
-          "seconds": 2.180031959000189
+          "seconds": 2.6274056250003923
         }
       },
       "retrieval": {
@@ -633,14 +633,14 @@
             "query": "A rebate must credit twice the eligible points.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.13301304200285813,
+            "seconds": 0.28030587499961257,
             "candidates": 12
           },
           {
             "query": "A rebate must credit twice the eligible points.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.03268533300069976,
+            "seconds": 0.049681874999805586,
             "candidates": 6,
             "before": [
               "rebate_credit.process_a",
@@ -671,14 +671,14 @@
             "query": "Capacity at the exact ceiling must be accepted.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.039895541998703266,
+            "seconds": 0.04282737500034273,
             "candidates": 12
           },
           {
             "query": "Capacity at the exact ceiling must be accepted.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.02031479200013564,
+            "seconds": 0.024284125000122003,
             "candidates": 6,
             "before": [
               "allocation_limit.process_a",
@@ -709,14 +709,14 @@
             "query": "Completion must preserve an item that has not been approved.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.03501295800015214,
+            "seconds": 0.035980874999950174,
             "candidates": 12
           },
           {
             "query": "Completion must preserve an item that has not been approved.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.025121415998000884,
+            "seconds": 0.030266165998909855,
             "candidates": 6,
             "before": [
               "approval_workflow.process_a",
@@ -747,14 +747,14 @@
             "query": "Repeated activation must preserve an active subscription.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.04156558300019242,
+            "seconds": 0.03333958399889525,
             "candidates": 12
           },
           {
             "query": "Repeated activation must preserve an active subscription.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.01820666700223228,
+            "seconds": 0.020582583001669263,
             "candidates": 6,
             "before": [
               "subscription_activation.process_a",
@@ -785,14 +785,14 @@
             "query": "A nonpositive refund must preserve the captured amount.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.033718416998453904,
+            "seconds": 0.03086249999978463,
             "candidates": 12
           },
           {
             "query": "A nonpositive refund must preserve the captured amount.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.018890292001742637,
+            "seconds": 0.02046604200222646,
             "candidates": 6,
             "before": [
               "refund_ledger.process_a",
@@ -823,14 +823,14 @@
             "query": "A restock with negative quantity must preserve the inventory count.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.032479417001013644,
+            "seconds": 0.031152292001934256,
             "candidates": 12
           },
           {
             "query": "A restock with negative quantity must preserve the inventory count.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.01808829200308537,
+            "seconds": 0.019184958000550978,
             "candidates": 6,
             "before": [
               "shelf_restock.process_a",
@@ -861,14 +861,14 @@
             "query": "Private records must only be visible to their owner.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.028763250000338303,
+            "seconds": 0.0312704579991987,
             "candidates": 12
           },
           {
             "query": "Private records must only be visible to their owner.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.02257116699911421,
+            "seconds": 0.021811958999023773,
             "candidates": 6,
             "before": [
               "record_visibility.process_a",
@@ -899,14 +899,14 @@
             "query": "A repeated request must leave the existing allocation unchanged.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.027664417000778485,
+            "seconds": 0.03056862499943236,
             "candidates": 12
           },
           {
             "query": "A repeated request must leave the existing allocation unchanged.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.017248542000743328,
+            "seconds": 0.018021666997810826,
             "candidates": 6,
             "before": [
               "allocation_request.process_a",
@@ -937,14 +937,14 @@
             "query": "A failed settlement must leave the prior ledger value intact.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.033384375001332955,
+            "seconds": 0.028416083001502557,
             "candidates": 12
           },
           {
             "query": "A failed settlement must leave the prior ledger value intact.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.017883332999190316,
+            "seconds": 0.018960291999974288,
             "candidates": 6,
             "before": [
               "settlement_rollback.process_a",
@@ -975,14 +975,14 @@
             "query": "A parcel must have a positive supported size.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.02732612500039977,
+            "seconds": 0.028924707999976818,
             "candidates": 12
           },
           {
             "query": "A parcel must have a positive supported size.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.017390416000125697,
+            "seconds": 0.018337417001021095,
             "candidates": 6,
             "before": [
               "parcel_size.process_a",
@@ -1013,14 +1013,14 @@
             "query": "A zero divisor must be rejected by raising an exception.",
             "capability": "encode",
             "model": "sentence-transformers/all-MiniLM-L6-v2",
-            "seconds": 0.031177292003121693,
+            "seconds": 0.02797620899946196,
             "candidates": 12
           },
           {
             "query": "A zero divisor must be rejected by raising an exception.",
             "capability": "score",
             "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "seconds": 0.021340207997127436,
+            "seconds": 0.019879375002346933,
             "candidates": 6,
             "before": [
               "invoice_guard.process_a",
@@ -1050,10 +1050,902 @@
         ],
         "failures": [],
         "seconds": {
-          "lexical": 0.003072124996833736,
-          "lexical_with_graph": 0.002396707994194003,
-          "sie_embeddings": 0.4640004180073447,
-          "sie_reranked": 0.6937408760095423
+          "lexical": 0.0032281249987136107,
+          "lexical_with_graph": 0.002762502004770795,
+          "sie_embeddings": 0.601624584000092,
+          "sie_reranked": 0.8631010430035531
+        }
+      },
+      "budgeted_investigation": {
+        "lexical": {
+          "slots_per_round": 11,
+          "rounds": 2,
+          "used_slots": 22,
+          "distinct_targets": 11,
+          "first_round_defects": 6,
+          "defects_found": 6,
+          "false_positives": 0,
+          "seconds": 1.4982785829997738,
+          "investigations": [
+            {
+              "round": 1,
+              "fixture": "rebate_credit",
+              "targets": [
+                {
+                  "target": "rebate_credit.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "rebate_credit.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "allocation_limit",
+              "targets": [
+                {
+                  "target": "allocation_limit.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "approval_workflow",
+              "targets": [
+                {
+                  "target": "approval_workflow.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "approval_workflow.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "subscription_activation",
+              "targets": [
+                {
+                  "target": "subscription_activation.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "refund_ledger",
+              "targets": [
+                {
+                  "target": "refund_ledger.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "refund_ledger.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "shelf_restock",
+              "targets": [
+                {
+                  "target": "shelf_restock.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "record_visibility",
+              "targets": [
+                {
+                  "target": "record_visibility.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "record_visibility.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "allocation_request",
+              "targets": [
+                {
+                  "target": "allocation_request.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "settlement_rollback",
+              "targets": [
+                {
+                  "target": "settlement_rollback.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "settlement_rollback.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "parcel_size",
+              "targets": [
+                {
+                  "target": "parcel_size.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "invoice_guard",
+              "targets": [
+                {
+                  "target": "invoice_guard.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "invoice_guard.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "rebate_credit",
+              "targets": [
+                {
+                  "target": "rebate_credit.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "rebate_credit.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "allocation_limit",
+              "targets": [
+                {
+                  "target": "allocation_limit.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "approval_workflow",
+              "targets": [
+                {
+                  "target": "approval_workflow.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "approval_workflow.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "subscription_activation",
+              "targets": [
+                {
+                  "target": "subscription_activation.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "refund_ledger",
+              "targets": [
+                {
+                  "target": "refund_ledger.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "refund_ledger.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "shelf_restock",
+              "targets": [
+                {
+                  "target": "shelf_restock.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "record_visibility",
+              "targets": [
+                {
+                  "target": "record_visibility.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "record_visibility.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "allocation_request",
+              "targets": [
+                {
+                  "target": "allocation_request.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "settlement_rollback",
+              "targets": [
+                {
+                  "target": "settlement_rollback.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "settlement_rollback.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "parcel_size",
+              "targets": [
+                {
+                  "target": "parcel_size.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "invoice_guard",
+              "targets": [
+                {
+                  "target": "invoice_guard.process_a",
+                  "selection": "lexical"
+                }
+              ],
+              "confirmed": [
+                "invoice_guard.process_a"
+              ],
+              "inference_errors": 0
+            }
+          ]
+        },
+        "semantic": {
+          "slots_per_round": 11,
+          "rounds": 2,
+          "used_slots": 22,
+          "distinct_targets": 11,
+          "first_round_defects": 4,
+          "defects_found": 4,
+          "false_positives": 0,
+          "seconds": 2.897757165999792,
+          "investigations": [
+            {
+              "round": 1,
+              "fixture": "rebate_credit",
+              "targets": [
+                {
+                  "target": "rebate_credit.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "rebate_credit.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "allocation_limit",
+              "targets": [
+                {
+                  "target": "allocation_limit.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "approval_workflow",
+              "targets": [
+                {
+                  "target": "approval_workflow.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "subscription_activation",
+              "targets": [
+                {
+                  "target": "subscription_activation.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "subscription_activation.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "refund_ledger",
+              "targets": [
+                {
+                  "target": "refund_ledger.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "shelf_restock",
+              "targets": [
+                {
+                  "target": "shelf_restock.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "record_visibility",
+              "targets": [
+                {
+                  "target": "record_visibility.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "record_visibility.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "allocation_request",
+              "targets": [
+                {
+                  "target": "allocation_request.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "settlement_rollback",
+              "targets": [
+                {
+                  "target": "settlement_rollback.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "parcel_size",
+              "targets": [
+                {
+                  "target": "parcel_size.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "parcel_size.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "invoice_guard",
+              "targets": [
+                {
+                  "target": "invoice_guard.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "rebate_credit",
+              "targets": [
+                {
+                  "target": "rebate_credit.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "rebate_credit.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "allocation_limit",
+              "targets": [
+                {
+                  "target": "allocation_limit.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "approval_workflow",
+              "targets": [
+                {
+                  "target": "approval_workflow.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "subscription_activation",
+              "targets": [
+                {
+                  "target": "subscription_activation.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "subscription_activation.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "refund_ledger",
+              "targets": [
+                {
+                  "target": "refund_ledger.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "shelf_restock",
+              "targets": [
+                {
+                  "target": "shelf_restock.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "record_visibility",
+              "targets": [
+                {
+                  "target": "record_visibility.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "record_visibility.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "allocation_request",
+              "targets": [
+                {
+                  "target": "allocation_request.process_a",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "settlement_rollback",
+              "targets": [
+                {
+                  "target": "settlement_rollback.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "parcel_size",
+              "targets": [
+                {
+                  "target": "parcel_size.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [
+                "parcel_size.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "invoice_guard",
+              "targets": [
+                {
+                  "target": "invoice_guard.process_b",
+                  "selection": "semantic"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            }
+          ]
+        },
+        "hybrid": {
+          "slots_per_round": 11,
+          "rounds": 2,
+          "used_slots": 22,
+          "distinct_targets": 22,
+          "first_round_defects": 4,
+          "defects_found": 11,
+          "false_positives": 0,
+          "seconds": 3.2758877919986844,
+          "investigations": [
+            {
+              "round": 1,
+              "fixture": "rebate_credit",
+              "targets": [
+                {
+                  "target": "rebate_credit.process_a",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [
+                "rebate_credit.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "allocation_limit",
+              "targets": [
+                {
+                  "target": "allocation_limit.process_a",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "approval_workflow",
+              "targets": [
+                {
+                  "target": "approval_workflow.process_b",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "subscription_activation",
+              "targets": [
+                {
+                  "target": "subscription_activation.process_b",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [
+                "subscription_activation.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "refund_ledger",
+              "targets": [
+                {
+                  "target": "refund_ledger.process_b",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "shelf_restock",
+              "targets": [
+                {
+                  "target": "shelf_restock.process_a",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "record_visibility",
+              "targets": [
+                {
+                  "target": "record_visibility.process_a",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [
+                "record_visibility.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "allocation_request",
+              "targets": [
+                {
+                  "target": "allocation_request.process_a",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "settlement_rollback",
+              "targets": [
+                {
+                  "target": "settlement_rollback.process_b",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "parcel_size",
+              "targets": [
+                {
+                  "target": "parcel_size.process_b",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [
+                "parcel_size.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 1,
+              "fixture": "invoice_guard",
+              "targets": [
+                {
+                  "target": "invoice_guard.process_b",
+                  "selection": "hybrid"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "rebate_credit",
+              "targets": [
+                {
+                  "target": "rebate_credit.process_b",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "allocation_limit",
+              "targets": [
+                {
+                  "target": "allocation_limit.process_b",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [
+                "allocation_limit.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "approval_workflow",
+              "targets": [
+                {
+                  "target": "approval_workflow.process_a",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [
+                "approval_workflow.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "subscription_activation",
+              "targets": [
+                {
+                  "target": "subscription_activation.process_a",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "refund_ledger",
+              "targets": [
+                {
+                  "target": "refund_ledger.process_a",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [
+                "refund_ledger.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "shelf_restock",
+              "targets": [
+                {
+                  "target": "shelf_restock.process_b",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [
+                "shelf_restock.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "record_visibility",
+              "targets": [
+                {
+                  "target": "record_visibility.process_b",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "allocation_request",
+              "targets": [
+                {
+                  "target": "allocation_request.process_b",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [
+                "allocation_request.process_b"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "settlement_rollback",
+              "targets": [
+                {
+                  "target": "settlement_rollback.process_a",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [
+                "settlement_rollback.process_a"
+              ],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "parcel_size",
+              "targets": [
+                {
+                  "target": "parcel_size.process_a",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [],
+              "inference_errors": 0
+            },
+            {
+              "round": 2,
+              "fixture": "invoice_guard",
+              "targets": [
+                {
+                  "target": "invoice_guard.process_a",
+                  "selection": "exploration"
+                }
+              ],
+              "confirmed": [
+                "invoice_guard.process_a"
+              ],
+              "inference_errors": 0
+            }
+          ]
         }
       },
       "local_llm_review": {
@@ -1069,163 +1961,245 @@
             "findings": [
               "rebate_credit.process_a"
             ],
-            "seconds": 1.0745571670013305
+            "seconds": 1.1545734999999695
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "allocation_limit.process_b"
             ],
-            "seconds": 0.9460074999988137
+            "seconds": 0.9974430830006895
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "approval_workflow.process_a"
             ],
-            "seconds": 1.248401583001396
+            "seconds": 1.248014124998008
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "subscription_activation.process_b"
             ],
-            "seconds": 1.104362707999826
+            "seconds": 1.10758050000004
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "refund_ledger.process_a"
             ],
-            "seconds": 1.043155041999853
+            "seconds": 1.0308611250002286
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "shelf_restock.process_a"
             ],
-            "seconds": 1.0530319579993375
+            "seconds": 1.0437603749996924
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "record_visibility.process_b"
             ],
-            "seconds": 0.9923074589969474
+            "seconds": 0.9962973330002569
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "allocation_request.process_a"
             ],
-            "seconds": 1.0727667920000385
+            "seconds": 1.1776845419990423
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "settlement_rollback.process_a"
             ],
-            "seconds": 1.2118207909988996
+            "seconds": 1.23818883399872
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "parcel_size.process_b"
             ],
-            "seconds": 0.9957681669984595
+            "seconds": 1.0398191249987576
           },
           {
             "model": "qwen2.5-coder:7b",
             "findings": [
               "invoice_guard.process_a"
             ],
-            "seconds": 1.0165448750012729
+            "seconds": 1.0416354580011102
           }
         ],
         "failures": [],
-        "seconds": 11.780399499999476
+        "seconds": 12.104905125001096
       }
     }
   },
   "not_executed": [],
   "mutation": {
-    "baseline_revision": "bac27179cfa0f2df8e53d4137c5e8b91de846a1435f5b407d2471bf886583b07",
+    "baseline_revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
     "eligible": [
       "wallet.withdraw_correct"
     ],
     "mutants": [
       {
-        "revision": "bac27179cfa0f2df8e53d4137c5e8b91de846a1435f5b407d2471bf886583b07",
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
         "target": "wallet.withdraw_correct",
         "line": 11,
         "operator": "Not",
         "source_hash": "263955bdf303d68c56192ad3077d0133f6f4a04716aa6f93c76830cf864f58ef",
-        "id": "MUTANT-a4840ffe3942aa6fb0704928",
+        "id": "MUTANT-178ee95d4dd46ec298856bc3",
         "file": "wallet.py",
         "before": "if amount <= 0 or amount > balance:\n    return balance",
         "after": "if not (amount <= 0 or amount > balance):\n    return balance",
         "requirements": [
           "6d31d95790900505",
+          "f095eeb3a357ab17",
           "1dbd3a9872243802"
         ],
         "status": "KILLED",
-        "bounded": false
-      },
-      {
-        "revision": "bac27179cfa0f2df8e53d4137c5e8b91de846a1435f5b407d2471bf886583b07",
-        "target": "wallet.withdraw_correct",
-        "line": 13,
-        "operator": "Add",
-        "source_hash": "f9232dfc6cb73022fe5dd6e21dfa4067f11d9819dd9f81729fb8b31b3e131c58",
-        "id": "MUTANT-da65ff49d3474ecb63faa3fe",
-        "file": "wallet.py",
-        "before": "balance - amount",
-        "after": "balance + amount",
-        "requirements": [
+        "priority": 8,
+        "killed_by": [
+          "1dbd3a9872243802",
           "6d31d95790900505",
-          "1dbd3a9872243802"
+          "f095eeb3a357ab17"
         ],
-        "status": "SURVIVED",
+        "explanation": null,
+        "missing_invariant_suggestion": null,
         "bounded": false
       },
       {
-        "revision": "bac27179cfa0f2df8e53d4137c5e8b91de846a1435f5b407d2471bf886583b07",
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
         "target": "wallet.withdraw_correct",
         "line": 11,
         "operator": "Lt",
         "source_hash": "5a08ca218c5c4db7f5debee699a6c941017cb6f54f8610988ccabad7b8781685",
-        "id": "MUTANT-319b07fa88ef8c8b680bc3c0",
+        "id": "MUTANT-fa01c0769ee6ab084255fc0a",
         "file": "wallet.py",
         "before": "amount <= 0",
         "after": "amount < 0",
         "requirements": [
           "6d31d95790900505",
+          "f095eeb3a357ab17",
           "1dbd3a9872243802"
         ],
-        "status": "SURVIVED",
+        "status": "EQUIVALENT_WITHIN_MODEL",
+        "priority": 5,
+        "killed_by": [],
+        "explanation": "No observable difference across modeled paths in the reviewed domains.",
+        "missing_invariant_suggestion": null,
         "bounded": false
       },
       {
-        "revision": "bac27179cfa0f2df8e53d4137c5e8b91de846a1435f5b407d2471bf886583b07",
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+        "target": "wallet.withdraw_correct",
+        "line": 13,
+        "operator": "Add",
+        "source_hash": "f9232dfc6cb73022fe5dd6e21dfa4067f11d9819dd9f81729fb8b31b3e131c58",
+        "id": "MUTANT-a6599243b62ae1c5d3389e71",
+        "file": "wallet.py",
+        "before": "balance - amount",
+        "after": "balance + amount",
+        "requirements": [
+          "6d31d95790900505",
+          "f095eeb3a357ab17",
+          "1dbd3a9872243802"
+        ],
+        "status": "KILLED",
+        "priority": 4,
+        "killed_by": [
+          "f095eeb3a357ab17"
+        ],
+        "explanation": null,
+        "missing_invariant_suggestion": null,
+        "bounded": false
+      },
+      {
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
         "target": "wallet.withdraw_correct",
         "line": 11,
         "operator": "GtE",
         "source_hash": "6c2022f975e02986716bb7d63c6052f6e227de9b9139ae86a2e3c56a692a9b09",
-        "id": "MUTANT-2d6a2ea5058b0af2f153322c",
+        "id": "MUTANT-a2ffb33bc9434f195bd93526",
         "file": "wallet.py",
         "before": "amount > balance",
         "after": "amount >= balance",
         "requirements": [
           "6d31d95790900505",
+          "f095eeb3a357ab17",
           "1dbd3a9872243802"
         ],
-        "status": "SURVIVED",
+        "status": "KILLED",
+        "priority": 4,
+        "killed_by": [
+          "f095eeb3a357ab17"
+        ],
+        "explanation": null,
+        "missing_invariant_suggestion": null,
+        "bounded": false
+      },
+      {
+        "revision": "c0c0dcd3940360add39a708ab652ebaa4363097b378abf6666f91ff3b0b6d9e8",
+        "target": "wallet.withdraw_correct",
+        "line": 11,
+        "operator": "Constant",
+        "source_hash": "03f3c38ae1f62333114ed90227b1dd6d8f4f904a612990fa539e20affa28b3dc",
+        "id": "MUTANT-f1424f208b419f0df4d08f73",
+        "file": "wallet.py",
+        "before": "0",
+        "after": "1",
+        "requirements": [
+          "6d31d95790900505",
+          "f095eeb3a357ab17",
+          "1dbd3a9872243802"
+        ],
+        "status": "KILLED",
+        "priority": 3,
+        "killed_by": [
+          "f095eeb3a357ab17"
+        ],
+        "explanation": null,
+        "missing_invariant_suggestion": null,
         "bounded": false
       }
     ],
-    "killed": 1,
+    "requirement_coverage": {
+      "6d31d95790900505": {
+        "target": "wallet.withdraw_correct",
+        "requirement": "amount <= 0 or amount > balance implies result == balance",
+        "source": "README.md",
+        "line": 27,
+        "mutants_checked": 5,
+        "mutants_killed": 1
+      },
+      "f095eeb3a357ab17": {
+        "target": "wallet.withdraw_correct",
+        "requirement": "amount > 0 and amount <= balance implies result == balance - amount",
+        "source": "README.md",
+        "line": 28,
+        "mutants_checked": 5,
+        "mutants_killed": 4
+      },
+      "1dbd3a9872243802": {
+        "target": "wallet.withdraw_correct",
+        "requirement": "result >= 0",
+        "source": "README.md",
+        "line": 29,
+        "mutants_checked": 5,
+        "mutants_killed": 1
+      }
+    },
+    "status_counts": {
+      "EQUIVALENT_WITHIN_MODEL": 1,
+      "KILLED": 4
+    },
+    "killed": 4,
     "denominator": 4,
-    "excluded": 0,
-    "mutation_score": 0.25
+    "excluded": 1,
+    "mutation_score": 1.0
   }
 }
