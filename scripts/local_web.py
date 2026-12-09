@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import ProxyHandler, build_opener
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "apps" / "web"
@@ -132,6 +132,7 @@ def start(env: dict[str, str], api_port: int, web_port: int) -> int:
     port_available(api_port)
     port_available(web_port)
     processes: list[subprocess.Popen[bytes]] = []
+    probe = build_opener(ProxyHandler({}))
     stopping = False
 
     def interrupt(_kind: int, _frame: object) -> None:
@@ -180,7 +181,9 @@ def start(env: dict[str, str], api_port: int, web_port: int) -> int:
                 if process.poll() is not None:
                     raise ValueError(f"A workspace service exited with code {process.returncode}")
             try:
-                with urlopen(f"http://127.0.0.1:{web_port}/api/v1/providers", timeout=10) as result:
+                with probe.open(
+                    f"http://127.0.0.1:{web_port}/api/v1/providers", timeout=10
+                ) as result:
                     providers = json.load(result)
                 break
             except (OSError, URLError):

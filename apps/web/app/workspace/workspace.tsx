@@ -72,7 +72,7 @@ export default function Workspace({ initialView }: { initialView?: string }) {
   const [repository, setRepository] = useState<Repository>();
   const [capability, setCapability] = useState(false);
   const [workspaceMode, setWorkspaceMode] = useState("local");
-  const [providers, setProviders] = useState({ sie: false, ollama: false, docker: "Checking…", fixture_execution: false });
+  const [providers, setProviders] = useState({ sie: false, ollama: false, docker: "Checking…", fixture_execution: false, inference_enabled: undefined as boolean | undefined });
   const [requirements, setRequirements] = useState<z.infer<typeof requirementSchema>>();
   const [source, setSource] = useState("");
   const [document, setDocument] = useState<z.infer<typeof fileSchema>>();
@@ -102,12 +102,12 @@ export default function Workspace({ initialView }: { initialView?: string }) {
         setWorkspaceMode(v.mode);
       })
       .catch(() => {});
-    api("providers", z.object({ sie: z.boolean(), ollama: z.boolean(), docker: z.string(), fixture_execution: z.boolean() }))
+    api("providers", z.object({ sie: z.boolean(), ollama: z.boolean(), docker: z.string(), fixture_execution: z.boolean(), inference_enabled: z.boolean().optional() }))
       .then((status) => {
-        setProviders(status);
+        setProviders({ ...status, inference_enabled: status.inference_enabled ?? false });
         setCapability(status.fixture_execution);
       })
-      .catch(() => setProviders({ sie: false, ollama: false, docker: "Status unavailable", fixture_execution: false }));
+      .catch(() => setProviders({ sie: false, ollama: false, docker: "Status unavailable", fixture_execution: false, inference_enabled: undefined }));
     api("audits", z.array(jobSchema)).then(setHistory).catch(() => {});
     api("repositories", z.array(repoSchema))
       .then(async (items) => {
@@ -314,7 +314,7 @@ export default function Workspace({ initialView }: { initialView?: string }) {
         <>
           <FluidHero
             title={repository?.name ?? "Wallet arithmetic"}
-            subtitle="Your tests pass. Contracts prove it."
+            subtitle="Review requirements. Reproduce violations."
             telemetry={`${evidenceModeLabel} · ${revisionLabel} · ${outcomeSummary} · Fixture execution boundary`}
             wordmark="FALSIFY"
           />
@@ -765,10 +765,10 @@ export default function Workspace({ initialView }: { initialView?: string }) {
             <strong>Local capabilities</strong>
             <span>
               <i className={providers.sie ? "available" : ""} /> Superlinked SIE{" "}
-              <small>{providers.sie ? "Available" : "Unavailable"}</small>
+              <small>{providers.sie ? "Available" : providers.inference_enabled === false ? "Disabled" : "Unavailable"}</small>
             </span>
             <span>
-              <i className={providers.ollama ? "available" : ""} /> Ollama <small>{providers.ollama ? "Available" : "Unavailable"}</small>
+              <i className={providers.ollama ? "available" : ""} /> Ollama <small>{providers.ollama ? "Available" : providers.inference_enabled === false ? "Disabled" : "Unavailable"}</small>
             </span>
             <span>
               <i className={providers.docker === "ready" ? "available" : ""} /> Docker

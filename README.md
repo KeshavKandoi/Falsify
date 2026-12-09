@@ -7,7 +7,7 @@
 
 Falsify is a local-first tool for checking reviewed behavior against Python implementations. Write a contract, search for a counterexample, and replay the result to get evidence and a regression test. Use the terminal or the browser workspace.
 
-![Falsify workspace showing the recorded wallet counterexample](docs/screenshots/workspace.png)
+![Falsify Counterexample Lab showing the wallet replay](docs/screenshots/counterexample.png)
 
 [Quickstart](#quickstart) · [Features](#features) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Documentation](#documentation) · [Contributing](#contributing)
 

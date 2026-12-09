@@ -124,7 +124,7 @@ export default function FluidHero({
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!canvas || !container) return;
+    if (!canvas || !container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const pointer = { x: 0.52, y: 0.48, tx: 0.52, ty: 0.48, vx: 0, vy: 0 };
     const onMove = (e: PointerEvent) => {
@@ -154,6 +154,12 @@ export default function FluidHero({
     observer.observe(container);
 
     const start = performance.now();
+    let lastFrame = -Infinity;
+    const frameReady = (now: number) => {
+      if (document.hidden || now - lastFrame < 1000 / 30) return false;
+      lastFrame = now;
+      return true;
+    };
 
     if (gl) {
       const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
@@ -179,6 +185,8 @@ export default function FluidHero({
         const uVel = gl.getUniformLocation(program, "u_vel");
 
         const render = (now: number) => {
+          rafId = requestAnimationFrame(render);
+          if (!frameReady(now)) return;
           pointer.x += (pointer.tx - pointer.x) * 0.08;
           pointer.y += (pointer.ty - pointer.y) * 0.08;
           pointer.vx *= 0.92;
@@ -189,12 +197,15 @@ export default function FluidHero({
           gl.uniform2f(uMouse, pointer.x, pointer.y);
           gl.uniform2f(uVel, pointer.vx, pointer.vy);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-          rafId = requestAnimationFrame(render);
         };
         rafId = requestAnimationFrame(render);
 
         return () => {
           cancelAnimationFrame(rafId);
+          gl.deleteBuffer(buf);
+          gl.deleteProgram(program);
+          gl.deleteShader(vs);
+          gl.deleteShader(fs);
           observer.disconnect();
           container.removeEventListener("pointermove", onMove);
         };
@@ -205,6 +216,8 @@ export default function FluidHero({
     const ctx = canvas.getContext("2d");
     const render2d = (now: number) => {
       if (!ctx) return;
+      rafId = requestAnimationFrame(render2d);
+      if (!frameReady(now)) return;
       const t = (now - start) * 0.0007;
       pointer.x += (pointer.tx - pointer.x) * 0.08;
       pointer.y += (pointer.ty - pointer.y) * 0.08;
@@ -225,7 +238,6 @@ export default function FluidHero({
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
       }
-      rafId = requestAnimationFrame(render2d);
     };
     rafId = requestAnimationFrame(render2d);
 

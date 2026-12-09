@@ -3,6 +3,10 @@ services:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
+    healthcheck:
+      interval: 2s
+      timeout: 3s
+      retries: 15
     environment:
       FALSIFY_WEB_MODE: recorded
       FALSIFY_WEB_FIXTURES: "0"
