@@ -1,0 +1,233 @@
+[
+  {
+    "fixture": "wallet_debit",
+    "split": "development",
+    "category": "Arithmetic",
+    "query": "An invalid withdrawal must preserve the balance.",
+    "implementations": {
+      "wallet_debit.process_a": true,
+      "wallet_debit.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "subscription_limit",
+    "split": "development",
+    "category": "Boundary",
+    "query": "A subscription must be active on the final valid day.",
+    "implementations": {
+      "subscription_limit.process_a": false,
+      "subscription_limit.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "order_workflow",
+    "split": "development",
+    "category": "Transitions",
+    "query": "An order must enter dispatch only after confirmation.",
+    "implementations": {
+      "order_workflow.process_a": true,
+      "order_workflow.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "payment_capture",
+    "split": "development",
+    "category": "Duplicate processing",
+    "query": "A duplicate capture must leave the capture count unchanged.",
+    "implementations": {
+      "payment_capture.process_a": false,
+      "payment_capture.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "invoice_refund",
+    "split": "development",
+    "category": "Refund",
+    "query": "A refund beyond the remaining captured amount must preserve the remaining amount.",
+    "implementations": {
+      "invoice_refund.process_a": true,
+      "invoice_refund.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "warehouse_stock",
+    "split": "development",
+    "category": "Inventory",
+    "query": "Inventory must stay nonnegative after reservations.",
+    "implementations": {
+      "warehouse_stock.process_a": false,
+      "warehouse_stock.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "document_permission",
+    "split": "development",
+    "category": "Authorization",
+    "query": "Only a document editor may publish a change.",
+    "implementations": {
+      "document_permission.process_a": true,
+      "document_permission.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "shipment_retry",
+    "split": "development",
+    "category": "Idempotency",
+    "query": "Scheduling the same shipment repeatedly must preserve the assigned state.",
+    "implementations": {
+      "shipment_retry.process_a": false,
+      "shipment_retry.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "transfer_rollback",
+    "split": "development",
+    "category": "Atomicity",
+    "query": "A rejected transfer must preserve the available funds.",
+    "implementations": {
+      "transfer_rollback.process_a": true,
+      "transfer_rollback.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "coupon_validation",
+    "split": "development",
+    "category": "Validation",
+    "query": "A discount must be positive and at most ninety percent.",
+    "implementations": {
+      "coupon_validation.process_a": false,
+      "coupon_validation.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "rebate_credit",
+    "split": "heldout",
+    "category": "Arithmetic",
+    "query": "A rebate must credit twice the eligible points.",
+    "implementations": {
+      "rebate_credit.process_a": true,
+      "rebate_credit.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "allocation_limit",
+    "split": "heldout",
+    "category": "Boundary",
+    "query": "Capacity at the exact ceiling must be accepted.",
+    "implementations": {
+      "allocation_limit.process_a": false,
+      "allocation_limit.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "approval_workflow",
+    "split": "heldout",
+    "category": "Transitions",
+    "query": "Completion must preserve an item that has not been approved.",
+    "implementations": {
+      "approval_workflow.process_a": true,
+      "approval_workflow.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "subscription_activation",
+    "split": "heldout",
+    "category": "Duplicate processing",
+    "query": "Repeated activation must preserve an active subscription.",
+    "implementations": {
+      "subscription_activation.process_a": false,
+      "subscription_activation.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "refund_ledger",
+    "split": "heldout",
+    "category": "Refund",
+    "query": "A nonpositive refund must preserve the captured amount.",
+    "implementations": {
+      "refund_ledger.process_a": true,
+      "refund_ledger.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "shelf_restock",
+    "split": "heldout",
+    "category": "Inventory",
+    "query": "A restock with negative quantity must preserve the inventory count.",
+    "implementations": {
+      "shelf_restock.process_a": false,
+      "shelf_restock.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "record_visibility",
+    "split": "heldout",
+    "category": "Authorization",
+    "query": "Private records must only be visible to their owner.",
+    "implementations": {
+      "record_visibility.process_a": true,
+      "record_visibility.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "allocation_request",
+    "split": "heldout",
+    "category": "Idempotency",
+    "query": "A repeated request must leave the existing allocation unchanged.",
+    "implementations": {
+      "allocation_request.process_a": false,
+      "allocation_request.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "settlement_rollback",
+    "split": "heldout",
+    "category": "Atomicity",
+    "query": "A failed settlement must leave the prior ledger value intact.",
+    "implementations": {
+      "settlement_rollback.process_a": true,
+      "settlement_rollback.process_b": false
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "parcel_size",
+    "split": "heldout",
+    "category": "Validation",
+    "query": "A parcel must have a positive supported size.",
+    "implementations": {
+      "parcel_size.process_a": false,
+      "parcel_size.process_b": true
+    },
+    "exception_boundary": false
+  },
+  {
+    "fixture": "invoice_guard",
+    "split": "heldout",
+    "category": "Exception handling",
+    "query": "A zero divisor must be rejected by raising an exception.",
+    "implementations": {
+      "invoice_guard.process_a": true,
+      "invoice_guard.process_b": false
+    },
+    "exception_boundary": true
+  }
+]

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "falsify"
+version = "0.1.0"
+description = "Counterexample-driven verification for standalone Python functions"
+requires-python = ">=3.12"
+dependencies = ["typer", "rich", "httpx", "z3-solver", "hypothesis", "pathspec", "networkx"]
+
+[project.optional-dependencies]
+sie = ["sie-sdk"]
+
+[project.scripts]
+falsify = "falsify.cli:app"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy", "types-networkx"]
+
+[tool.mypy]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".falsify", ".sie-venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

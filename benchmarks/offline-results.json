@@ -1,0 +1,161 @@
+{
+  "fixtures": 21,
+  "implementations": 42,
+  "splits": {
+    "development": {
+      "verification": {
+        "symbolic": {
+          "true_positives": 6,
+          "false_positives": 0,
+          "false_negatives": 4,
+          "precision": 1.0,
+          "recall": 0.6,
+          "false_positive_rate": 0.0,
+          "replay_attempts": 6,
+          "reproduced": 6,
+          "reproduction_rate": 1.0,
+          "unsupported_requirements": 8,
+          "strategies": {
+            "symbolic": 20
+          },
+          "seconds": 0.519223208000767
+        },
+        "fixed": {
+          "true_positives": 10,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "replay_attempts": 10,
+          "reproduced": 10,
+          "reproduction_rate": 1.0,
+          "unsupported_requirements": 0,
+          "strategies": {
+            "symbolic": 12,
+            "stateful": 8
+          },
+          "seconds": 1.712386167000659
+        },
+        "adaptive": {
+          "true_positives": 10,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "replay_attempts": 10,
+          "reproduced": 10,
+          "reproduction_rate": 1.0,
+          "unsupported_requirements": 0,
+          "strategies": {
+            "symbolic": 12,
+            "stateful": 8
+          },
+          "seconds": 1.6947103750026145
+        }
+      },
+      "retrieval": {
+        "metrics": {
+          "lexical": {
+            "queries": 10,
+            "recall_at_5": 0.7,
+            "mrr_at_6": 0.9
+          },
+          "lexical_with_graph": {
+            "queries": 10,
+            "recall_at_5": 0.7,
+            "mrr_at_6": 0.9
+          }
+        },
+        "requests": [],
+        "failures": [],
+        "seconds": {
+          "lexical": 0.001982372996280901,
+          "lexical_with_graph": 0.0019083330043940805
+        }
+      }
+    },
+    "heldout": {
+      "verification": {
+        "symbolic": {
+          "true_positives": 6,
+          "false_positives": 0,
+          "false_negatives": 5,
+          "precision": 1.0,
+          "recall": 0.5454545454545454,
+          "false_positive_rate": 0.0,
+          "replay_attempts": 6,
+          "reproduced": 6,
+          "reproduction_rate": 1.0,
+          "unsupported_requirements": 10,
+          "strategies": {
+            "symbolic": 22
+          },
+          "seconds": 0.47261525000067195
+        },
+        "fixed": {
+          "true_positives": 11,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "replay_attempts": 11,
+          "reproduced": 11,
+          "reproduction_rate": 1.0,
+          "unsupported_requirements": 0,
+          "strategies": {
+            "symbolic": 12,
+            "stateful": 10
+          },
+          "seconds": 2.0402368750001187
+        },
+        "adaptive": {
+          "true_positives": 11,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "replay_attempts": 11,
+          "reproduced": 11,
+          "reproduction_rate": 1.0,
+          "unsupported_requirements": 0,
+          "strategies": {
+            "symbolic": 11,
+            "stateful": 10,
+            "boundary": 2,
+            "property": 1
+          },
+          "seconds": 2.0731389159991522
+        }
+      },
+      "retrieval": {
+        "metrics": {
+          "lexical": {
+            "queries": 11,
+            "recall_at_5": 0.8636363636363636,
+            "mrr_at_6": 0.9242424242424242
+          },
+          "lexical_with_graph": {
+            "queries": 11,
+            "recall_at_5": 0.8636363636363636,
+            "mrr_at_6": 0.9242424242424242
+          }
+        },
+        "requests": [],
+        "failures": [],
+        "seconds": {
+          "lexical": 0.0022460399923147634,
+          "lexical_with_graph": 0.0021406650012067985
+        }
+      }
+    }
+  },
+  "not_executed": [
+    "live SIE retrieval",
+    "live local LLM review",
+    "mutation"
+  ]
+}

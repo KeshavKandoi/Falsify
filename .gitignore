@@ -1,0 +1,11 @@
+.venv/
+.falsify/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+__pycache__/
+.env
+dist/
+
+.sie-venv/

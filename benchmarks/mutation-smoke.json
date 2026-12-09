@@ -1,0 +1,76 @@
+{
+  "baseline_revision": "f060e759e0290d1b72069d892cd9a3dad3fd70221f08d3418e5a978e6b43994c",
+  "eligible": [
+    "wallet.withdraw_correct"
+  ],
+  "mutants": [
+    {
+      "revision": "f060e759e0290d1b72069d892cd9a3dad3fd70221f08d3418e5a978e6b43994c",
+      "target": "wallet.withdraw_correct",
+      "line": 11,
+      "operator": "Not",
+      "source_hash": "263955bdf303d68c56192ad3077d0133f6f4a04716aa6f93c76830cf864f58ef",
+      "id": "MUTANT-9eec742cc219cc5de1411cb4",
+      "file": "wallet.py",
+      "before": "if amount <= 0 or amount > balance:\n    return balance",
+      "after": "if not (amount <= 0 or amount > balance):\n    return balance",
+      "requirements": [
+        "6d31d95790900505",
+        "1dbd3a9872243802"
+      ],
+      "status": "KILLED"
+    },
+    {
+      "revision": "f060e759e0290d1b72069d892cd9a3dad3fd70221f08d3418e5a978e6b43994c",
+      "target": "wallet.withdraw_correct",
+      "line": 13,
+      "operator": "Add",
+      "source_hash": "f9232dfc6cb73022fe5dd6e21dfa4067f11d9819dd9f81729fb8b31b3e131c58",
+      "id": "MUTANT-e191f819e60e9af5de65b3cc",
+      "file": "wallet.py",
+      "before": "balance - amount",
+      "after": "balance + amount",
+      "requirements": [
+        "6d31d95790900505",
+        "1dbd3a9872243802"
+      ],
+      "status": "SURVIVED"
+    },
+    {
+      "revision": "f060e759e0290d1b72069d892cd9a3dad3fd70221f08d3418e5a978e6b43994c",
+      "target": "wallet.withdraw_correct",
+      "line": 11,
+      "operator": "Lt",
+      "source_hash": "5a08ca218c5c4db7f5debee699a6c941017cb6f54f8610988ccabad7b8781685",
+      "id": "MUTANT-4217db1acef48ba6aea09f7c",
+      "file": "wallet.py",
+      "before": "amount <= 0",
+      "after": "amount < 0",
+      "requirements": [
+        "6d31d95790900505",
+        "1dbd3a9872243802"
+      ],
+      "status": "SURVIVED"
+    },
+    {
+      "revision": "f060e759e0290d1b72069d892cd9a3dad3fd70221f08d3418e5a978e6b43994c",
+      "target": "wallet.withdraw_correct",
+      "line": 11,
+      "operator": "GtE",
+      "source_hash": "6c2022f975e02986716bb7d63c6052f6e227de9b9139ae86a2e3c56a692a9b09",
+      "id": "MUTANT-b1999255d883927cab5a9420",
+      "file": "wallet.py",
+      "before": "amount > balance",
+      "after": "amount >= balance",
+      "requirements": [
+        "6d31d95790900505",
+        "1dbd3a9872243802"
+      ],
+      "status": "SURVIVED"
+    }
+  ],
+  "killed": 1,
+  "denominator": 4,
+  "excluded": 0,
+  "mutation_score": 0.25
+}
