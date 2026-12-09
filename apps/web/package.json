@@ -1,0 +1,8 @@
+{
+  "name": "falsify-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {"dev":"next dev","build":"next build","start":"next start","lint":"eslint .","typecheck":"tsc --noEmit","test":"vitest run","e2e":"playwright test"},
+  "dependencies": {"next":"^16.2.6","react":"^19.2.0","react-dom":"^19.2.0","lucide-react":"^0.468.0","zod":"^4.0.0","recharts":"^3.0.0","@xyflow/react":"^12.0.0"},
+  "devDependencies": {"@playwright/test":"^1.56.0","@types/node":"^22","@types/react":"^19","@types/react-dom":"^19","eslint":"^9","eslint-config-next":"^16.2.6","typescript":"^5.9","vitest":"^4","tailwindcss":"^4","@tailwindcss/postcss":"^4"}
+}

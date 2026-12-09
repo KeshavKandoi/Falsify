@@ -158,3 +158,18 @@ FALSIFY_LIVE_SIE=1 FALSIFY_LIVE_OLLAMA=1 FALSIFY_LIVE_DOCKER=1 uv run --no-sync 
 ```
 
 Licensed under [MIT](LICENSE).
+
+## Web workspace
+
+![Falsify workspace showing a recorded wallet counterexample](docs/screenshots/workspace.png)
+
+The workspace connects the Falsify engine to a local Next.js interface. Browse the recorded wallet evidence, index a public GitHub snapshot, review a contract, or run approved contracts against bundled fixtures with Docker.
+
+```sh
+./scripts/setup-web.sh
+FALSIFY_WEB_FIXTURES=1 ./scripts/dev-web.sh
+```
+
+Open http://localhost:3000. FastAPI OpenAPI is at http://127.0.0.1:8000/docs. Without the fixture flag, use recorded evidence, import public snapshots, or review contracts without starting a worker. The root .env.example lists local configuration options. Live SIE and Ollama use the same settings as the CLI.
+
+[Web architecture](docs/architecture.md) · [API](docs/api.md) · [Verification](docs/verification.md) · [Security](docs/security.md) · [Deployment](docs/deployment.md)
