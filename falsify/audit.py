@@ -9,6 +9,7 @@ import platform
 import subprocess
 import time
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -133,7 +134,9 @@ def run(
     *,
     target_filter: str | None = None,
     contract_source: str | None = None,
+    event_handler: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
+    publish = event_handler or (lambda _kind, _payload: None)
     root = root.resolve()
     if config.trusted_local and not bundled_fixture(root):
         raise ValueError(
@@ -153,6 +156,7 @@ def run(
     if len(specifications) > 128:
         raise ValueError("Contract discovery exceeded 128 documents or blocks")
     symbols, graph = index(sources)
+    publish("repository.indexed", {"files": len(sources), "symbols": len(symbols)})
     report: dict[str, Any] = {
         "repository": str(root),
         "output": str(output.resolve()),
@@ -181,6 +185,7 @@ def run(
             )
             continue
         target = f"{contract.module}.{contract.function}"
+        publish("contract.compiled", {"target": target, "clauses": len(contract.ensures)})
         if target_filter is not None and target != target_filter:
             continue
         symbol = symbols.get(target)
@@ -210,6 +215,8 @@ def run(
                         )
                     )
                     report["inference"].extend(events)
+                    for event in events:
+                        publish(f"sie.{event['capability']}.completed", event)
                 except PROVIDER_ERRORS as exc:
                     report["inference"].append({"status": "ERROR", "kind": type(exc).__name__})
                     row.update(status="EXECUTION_ERROR", reason="SIE inference did not complete")
@@ -321,6 +328,10 @@ def run(
                 continue
         feedback = feedback_by_target[symbol.name]
         row["strategy_feedback"] = dict(feedback) if config.strategy == "adaptive" else {}
+        publish(
+            "verification.started",
+            {"target": symbol.name, "requirement": clause.id, "strategy": config.strategy},
+        )
         outcome = search(
             symbol,
             contract,
@@ -353,6 +364,8 @@ def run(
             symbolic_paths=len(paths),
             recovery=recovery,
         )
+        for event in outcome.events:
+            publish("verification.result", {"requirement": clause.id, **event})
         attempted = [event for event in outcome.events if event["strategy"] != "numeric_reduction"]
         for event in attempted:
             strategy = event["strategy"]
@@ -406,6 +419,7 @@ def run(
         }
         case_id = f"CASE-{digest(case)}"
         cases.append((case_id, case))
+        publish("replay.completed", {"case": case_id, "target": symbol.name, "runs": len(results)})
         row.update(
             status="CONFIRMED_VIOLATION", case=case_id, inputs=outcome.inputs, actual=results[0][1]
         )
@@ -416,6 +430,7 @@ def run(
         artifacts = output / "cases" / case_id
         artifacts.mkdir(parents=True, exist_ok=True)
         (artifacts / "test_regression.py").write_text(case["regression"], encoding="utf-8")
+    publish("report.generated", {"requirements": len(rows), "cases": len(cases)})
     return report
 
 

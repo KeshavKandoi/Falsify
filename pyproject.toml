@@ -11,6 +11,7 @@ dependencies = ["typer", "rich", "httpx", "z3-solver", "hypothesis", "pathspec",
 
 [project.optional-dependencies]
 sie = ["sie-sdk"]
+web = ["fastapi", "uvicorn"]
 
 [project.scripts]
 falsify = "falsify.cli:app"

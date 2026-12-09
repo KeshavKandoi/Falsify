@@ -1,0 +1,11 @@
+.git
+.venv
+.falsify
+.sie-venv
+.env
+.env.*
+__pycache__
+.*_cache
+.hypothesis
+apps/web
+dist
