@@ -2,7 +2,7 @@
 
 The recorded run used local Superlinked SIE, local Qwen, and independent Python processes in Docker. It audited the reviewed withdrawal contract. The model's proposed draft remained an unapproved artifact.
 
-1. Follow the [installation and local inference setup](../../README.md#install-and-run) from a fresh clone.
+1. Follow the [installation and local inference setup](../local-setup.md#native-workspace) from a fresh clone.
 2. Run the demo. The direct command returns exit 1 after confirming the intentional fault.
 
    ```sh
