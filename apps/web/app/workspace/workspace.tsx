@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, BarChart3, Braces, Check, CircleAlert, Code2, CornerDownRight, Download, FlaskConical, FolderGit2, GitBranch, Github, Network, Play, Radio, ScanLine, ShieldCheck, Square, X } from "lucide-react";
+import { Activity, BarChart3, Braces, Check, CircleAlert, Code2, Download, FlaskConical, FolderGit2, GitBranch, Github, Network, Play, Radio, ScanLine, ShieldCheck, Square, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { api, codeValue, eventSchema, jobSchema, label, recordedSchema, repoSchema, requirementSchema, resultsSchema } from "../client";
 import { Code, Evidence } from "../ui";
 import { Benchmarks, Graph, Mutations, mutants } from "./analytics";
-import FluidHero from "./fluid-hero";
-import "./noctura.css";
+import "./workspace.css";
 
 type Recorded = z.infer<typeof recordedSchema>;
 type Job = z.infer<typeof jobSchema>;
@@ -36,35 +35,6 @@ const demoFixtures = [
   ["inventory", "Inventory reservation"],
   ["permissions", "Permission decision"],
 ];
-
-const MARQUEE_ITEMS = [
-  "Symbolic Z3",
-  "Boundary Search",
-  "Hypothesis",
-  "Isolated Replay",
-  "Mutation Audit",
-  "Call Graph",
-  "SARIF Export",
-];
-
-function MarqueeStrip({ slim = false }: { slim?: boolean }) {
-  return (
-    <div className={`nc-marquee ${slim ? "nc-marquee-slim" : ""}`} aria-hidden="true">
-      <div className="nc-marquee-track">
-        {[0, 1].map((dup) => (
-          <div className="nc-marquee-group" key={dup}>
-            {MARQUEE_ITEMS.map((item) => (
-              <span key={`${dup}-${item}`} style={{ display: "inline-flex", alignItems: "center", gap: "22px" }}>
-                <span>{item}</span>
-                <span className="nc-star">✴</span>
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function Workspace({ initialView }: { initialView?: string }) {
   const [view, setView] = useState(views.some((item) => item[0] === initialView) ? initialView : "overview");
@@ -267,77 +237,59 @@ export default function Workspace({ initialView }: { initialView?: string }) {
   const evidenceModeLabel = job ? "Fixture execution" : "Recorded";
 
   return (
-    <main className="noctura-workspace">
-      <header className="nc-head">
-        <nav aria-label="Workspace" className="nc-nav-columns">
+    <main className="workspace-shell">
+      <header className="workspace-header">
+        <div className="workspace-topbar">
+          <Link className="workspace-brand" href="/" aria-label="Falsify home">
+            <ShieldCheck size={19} aria-hidden="true" />
+            Falsify
+          </Link>
+          <div className="workspace-actions">
+            <span className="workspace-runtime">
+              {workspaceMode === "local" ? "Local workspace" : "Recorded mode"}
+            </span>
+            <a className="icon-btn" aria-label="GitHub" href="https://github.com/KeshavKandoi/Falsify">
+              <Github size={17} />
+            </a>
+            <button
+              type="button"
+              className="button primary"
+              disabled={workspaceMode !== "local"}
+              onClick={() => setConnect(true)}
+            >
+              Connect repository
+            </button>
+          </div>
+        </div>
+        <nav aria-label="Workspace" className="workspace-nav">
           {views.map(([key, title]) => (
             <button
               key={key}
               type="button"
-              aria-label={title}
-              className={`nc-nav-item ${view === key ? "is-active" : ""}`}
+              aria-current={view === key ? "page" : undefined}
               onClick={() => setView(key)}
             >
-              {view === key && <span className="nc-nav-dot" aria-hidden="true" />}
-              <span>{title}</span>
+              {title}
             </button>
           ))}
         </nav>
-
-        <div className="nc-head-tagline">Where contracts meet counterexamples</div>
-
-        <div className="nc-head-actions">
-          <span className="nc-runtime-pill">
-            <i aria-hidden="true" />
-            {workspaceMode === "local" ? "Local workspace" : "Recorded mode"}
-          </span>
-          <Link className="nc-home-link" href="/">
-            Landing
-          </Link>
-          <a className="icon-btn" aria-label="GitHub" href="https://github.com/KeshavKandoi/Falsify">
-            <Github size={17} />
-          </a>
-          <button
-            type="button"
-            aria-label="Connect repository"
-            disabled={workspaceMode !== "local"}
-            className="nc-cta-pill"
-            onClick={() => setConnect(true)}
-          >
-            <CornerDownRight size={13} />
-            <span>Connect repository</span>
-          </button>
-        </div>
       </header>
 
-      {view === "overview" && (
-        <>
-          <FluidHero
-            title={repository?.name ?? "Wallet arithmetic"}
-            subtitle="Review requirements. Reproduce violations."
-            telemetry={`${evidenceModeLabel} · ${revisionLabel} · ${outcomeSummary} · Fixture execution boundary`}
-            wordmark="FALSIFY"
-          />
-          <MarqueeStrip />
-        </>
-      )}
-
-      {view !== "overview" && <MarqueeStrip slim />}
-
-      <div className="nc-workbench">
-        <section className="nc-main-col">
+      <div className="workspace-grid">
+        <section className="workspace-main">
           <div className="crumb">
-            <GitBranch size={14} />
-            {repository?.name ?? "Wallet arithmetic"}
-            <span>/</span>
-            {views.find((item) => item[0] === view)?.[1] ?? "Overview"}
+            <GitBranch size={14} aria-hidden="true" />
+            {view === "overview" ? "Overview" : repository?.name ?? "Wallet arithmetic"}
           </div>
+          {view === "overview" && (
+            <h1 className="workspace-title">{repository?.name ?? "Wallet arithmetic"}</h1>
+          )}
 
           {history.length > 0 && (
-            <div className="nc-recent-bar" aria-label="Recent jobs">
-              <span className="nc-recent-label">Recent jobs</span>
+            <div className="workspace-recent" aria-label="Recent jobs">
+              <span className="workspace-recent-label">Recent jobs</span>
               {history.slice(0, 5).map((item) => (
-                <button key={item.id} type="button" className="nc-job-chip" onClick={() => void openJob(item)}>
+                <button key={item.id} type="button" className="workspace-job" onClick={() => void openJob(item)}>
                   <Radio size={13} />
                   <span>
                     {item.task} · {label(item.state)}
@@ -717,7 +669,7 @@ export default function Workspace({ initialView }: { initialView?: string }) {
           )}
         </section>
 
-        <aside className="nc-rail-col">
+        <aside className="workspace-rail">
           <div className="rail-head">
             <Activity size={17} />
             <strong>Activity</strong>
@@ -775,7 +727,7 @@ export default function Workspace({ initialView }: { initialView?: string }) {
               <small>{providers.fixture_execution ? "Fixture execution ready" : providers.docker === "ready" ? "Fixture execution disabled" : providers.docker}</small>
             </span>
           </div>
-          <div className="nc-boundary-foot">
+          <div className="workspace-boundary">
             <span>
               <ShieldCheck size={15} /> Fixture execution boundary
             </span>

@@ -1,0 +1,165 @@
+.workspace-shell {
+  color-scheme: light;
+  --bg: #f6f7f6;
+  --surface: #fff;
+  --deep: #f0f2f1;
+  --line: #dbe0dd;
+  --text: #202623;
+  --muted: #505b55;
+  --dim: #606b65;
+  --accent: #256449;
+  --accent-strong: #1c523b;
+  --green: #2a7554;
+  --red: #9f3535;
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.workspace-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.workspace-topbar,
+.workspace-nav,
+.workspace-grid {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+
+.workspace-topbar,
+.workspace-actions,
+.workspace-brand {
+  display: flex;
+  align-items: center;
+}
+
+.workspace-topbar {
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.workspace-brand {
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.workspace-brand svg { color: var(--accent); }
+.workspace-actions { gap: 12px; }
+.workspace-runtime { color: var(--muted); font-size: 13px; }
+
+.workspace-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.workspace-nav button {
+  border-bottom: 2px solid transparent;
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.workspace-nav button:hover,
+.workspace-nav button[aria-current="page"] { color: var(--accent); }
+.workspace-nav button[aria-current="page"] { border-bottom-color: var(--accent); }
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  align-items: start;
+  gap: 24px;
+  padding-block: 26px 40px;
+}
+
+.workspace-main,
+.workspace-rail { min-width: 0; }
+
+.workspace-title {
+  margin-bottom: 18px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 730;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.workspace-rail {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.workspace-recent,
+.workspace-job,
+.workspace-boundary,
+.workspace-boundary span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.workspace-recent,
+.workspace-boundary { flex-wrap: wrap; }
+.workspace-recent { margin-bottom: 14px; }
+.workspace-recent-label,
+.workspace-boundary { font-size: 12px; color: var(--muted); }
+
+.workspace-job {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.workspace-boundary {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.workspace-shell .crumb { margin-bottom: 8px; }
+.workspace-shell :is(.crumb, .stats span, .icon-btn, .timeline small, .providers, .values span, .input-line, label, .number) { color: var(--muted); }
+.workspace-shell :is(.code-block, .code-top, .tag, .graph, .values > div) {
+  background: var(--deep);
+  border-color: var(--line);
+}
+.workspace-shell :is(.code-block pre, .tag, input, select, textarea) { color: var(--text); }
+.workspace-shell :is(.keyword, .code-top span svg) { color: var(--accent); }
+.workspace-shell :is(.dialog, input, select, textarea, .secondary) {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.workspace-shell .primary { background: var(--accent); border-color: var(--accent); color: white; }
+.workspace-shell .primary:hover:not(:disabled) { background: var(--accent-strong); }
+.workspace-shell :is(.secondary, .icon-btn, .workspace-job):hover:not(:disabled) { background: var(--deep); }
+.workspace-shell .timeline > div { border-color: var(--line); }
+.workspace-shell .timeline-dot { background: var(--green); }
+.workspace-shell .providers i:not(.available) { background: var(--dim); }
+.workspace-shell :is(.evidence, .alert) { background: #fdf4f2; border-color: #e4bab3; color: var(--red); }
+.workspace-shell .evidence { border-left-color: var(--red); }
+.workspace-shell .evidence-title { color: var(--red); }
+.workspace-shell .evidence h3,
+.workspace-shell .values strong { color: var(--text); }
+.workspace-shell .status-dot { background: var(--red); }
+.workspace-shell .notice { background: #eef7f0; border-color: #c7dfcf; color: var(--accent); }
+
+@media (max-width: 800px) {
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .workspace-runtime { display: none; }
+  .workspace-nav { column-gap: 14px; }
+  .workspace-grid { padding-top: 18px; }
+  .workspace-shell .stats div { padding: 9px; overflow-wrap: anywhere; }
+}
