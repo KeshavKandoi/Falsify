@@ -218,7 +218,6 @@ def search(
             status = "INCONCLUSIVE"
         if candidate is not None:
             before = candidate.copy()
-            # Try numeric anchors and successive halvings while preserving the invariant failure.
             if strategy == "symbolic":
                 for name, value in before.items():
                     if type(value) is not int:

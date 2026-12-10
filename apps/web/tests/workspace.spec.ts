@@ -4,16 +4,11 @@ test("landing preview, recorded workspace and export", async ({page})=>{
   await page.goto("/");
   await expect(page.getByRole("heading",{name:/Your tests pass/})).toBeVisible();
   await expect(page.getByText("Confirmed violation", {exact:true})).toBeVisible();
-  if(process.env.FALSIFY_SCREENSHOTS) await page.screenshot({path:`${process.env.FALSIFY_SCREENSHOTS}/landing.png`,fullPage:true});
   await page.getByRole("button",{name:"Python source"}).click();
   await expect(page.getByText("wallet.py", {exact:true})).toBeVisible();
   await page.getByRole("link",{name:"Start verifying"}).click();
   await expect(page.getByRole("heading",{name:"Wallet arithmetic"})).toBeVisible();
   await expect(page.getByText("Confirmed violation",{exact:true})).toBeVisible();
-  if(process.env.FALSIFY_SCREENSHOTS) {
-    await expect(page.getByText("Checking…",{exact:true})).toHaveCount(0);
-    await page.screenshot({path:`${process.env.FALSIFY_SCREENSHOTS}/workspace.png`,fullPage:true});
-  }
   await page.getByRole("navigation",{name:"Workspace"}).getByRole("button",{name:"Counterexample Lab"}).click();
   await expect(page.getByRole("heading",{name:"Counterexample Lab"})).toBeVisible();
   const download=page.waitForEvent("download");
@@ -45,7 +40,6 @@ test("fixture review, live events, results and independent replay", async ({page
   await page.getByRole("navigation",{name:"Workspace"}).getByRole("button",{name:"Counterexample Lab"}).click();
   await page.getByRole("button",{name:"Replay counterexample"}).click();
   await expect(page.getByText("Reproduced. Observed 1.")).toBeVisible();
-  if(process.env.FALSIFY_SCREENSHOTS) await page.screenshot({path:`${process.env.FALSIFY_SCREENSHOTS}/counterexample.png`,fullPage:true});
   await page.getByRole("button",{name:"Source",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Source",exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Code graph",exact:true}).click();

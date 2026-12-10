@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, BarChart3, Braces, Check, CircleAlert, Code2, Download, FlaskConical, FolderGit2, GitBranch, Github, Network, Play, Radio, ScanLine, ShieldCheck, Square, X } from "lucide-react";
+import { Activity, Check, CircleAlert, Download, FlaskConical, FolderGit2, GitBranch, Github, Play, Radio, ShieldCheck, Square, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { api, codeValue, eventSchema, jobSchema, label, recordedSchema, repoSchema, requirementSchema, resultsSchema } from "../client";
@@ -18,14 +18,14 @@ type Findings = z.infer<typeof resultsSchema>;
 const id = z.object({ id: z.string() });
 const fileSchema = z.object({ path: z.string(), text: z.string() });
 const views = [
-  ["overview", "Overview", ScanLine],
-  ["specifications", "Specifications", Braces],
-  ["source", "Source", Code2],
-  ["verification", "Verification", Activity],
-  ["counterexamples", "Counterexample Lab", CircleAlert],
-  ["graph", "Code graph", Network],
-  ["mutations", "Mutations", FlaskConical],
-  ["benchmarks", "Benchmarks", BarChart3],
+  ["overview", "Overview"],
+  ["specifications", "Specifications"],
+  ["source", "Source"],
+  ["verification", "Verification"],
+  ["counterexamples", "Counterexample Lab"],
+  ["graph", "Code graph"],
+  ["mutations", "Mutations"],
+  ["benchmarks", "Benchmarks"],
 ] as const;
 
 const demoFixtures = [
