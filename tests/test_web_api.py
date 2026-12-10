@@ -119,17 +119,17 @@ def test_fixture_events_replay_and_exports(tmp_path):
     )
     assert response.status_code == 202
     key = response.json()["id"]
-    for _ in range(80):
+    for _ in range(350):
         state = client.get(f"{PREFIX}/audits/{key}").json()["state"]
         if state in {"COMPLETED", "FAILED", "CANCELLED"}:
             break
         time.sleep(0.1)
     assert state == "COMPLETED"
     text = client.get(f"{PREFIX}/audits/{key}/events").text
-    assert "contract.compiled" in text and "replay.completed" in text
+    rows = client.get(f"{PREFIX}/audits/{key}/results").json()["requirements"]
+    assert "contract.compiled" in text and "replay.completed" in text, rows
     last = [line[4:] for line in text.splitlines() if line.startswith("id: ")][-1]
     assert client.get(f"{PREFIX}/audits/{key}/events", headers={"last-event-id": last}).text == ""
-    rows = client.get(f"{PREFIX}/audits/{key}/results").json()["requirements"]
     row = next(row for row in rows if "case" in row)
     assert row["expected_result"] == 0 and row["actual"] == 1
     path = f"{PREFIX}/counterexamples/{key}/{row['case']}"

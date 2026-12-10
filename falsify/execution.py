@@ -13,12 +13,22 @@ from typing import Any
 from .repository import Symbol
 
 IMAGE = "python:3.12-slim"
+SCALAR_RUNTIME_SECONDS = 5
+SEQUENCE_RUNTIME_SECONDS = 10
+DOCKER_STARTUP_SECONDS = 10
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 WORKER = """
 import json
+import signal
 import sys
 
+def runtime_exceeded(_signal, _frame):
+    raise SystemExit("Verification worker exceeded its runtime limit")
+
 payload = json.load(sys.stdin)
+if payload["runtime_limit"] is not None:
+    signal.signal(signal.SIGALRM, runtime_exceeded)
+    signal.alarm(payload["runtime_limit"])
 namespace = {"__builtins__": {"ValueError": ValueError}}
 exec(compile(payload["definition"], "<validated-function>", "exec"), namespace)
 function = namespace[payload["name"]]
@@ -85,6 +95,9 @@ def execute(
             "name": symbol.node.name,
             "inputs": values,
             "sequence": sequence,
+            "runtime_limit": None
+            if trusted_local
+            else (SEQUENCE_RUNTIME_SECONDS if sequence is not None else SCALAR_RUNTIME_SECONDS),
         }
     )
     try:

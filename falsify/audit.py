@@ -15,7 +15,13 @@ from pathlib import Path
 from typing import Any
 
 from .contracts import EXCEPTION_RESULT, Clause, Contract, compile_contract, holds
-from .execution import bundled_fixture, execute
+from .execution import (
+    DOCKER_STARTUP_SECONDS,
+    SCALAR_RUNTIME_SECONDS,
+    SEQUENCE_RUNTIME_SECONDS,
+    bundled_fixture,
+    execute,
+)
 from .inference import (
     OLLAMA_MODEL,
     PROVIDER_ERRORS,
@@ -103,12 +109,16 @@ def observation(
 ) -> tuple[bool, Any]:
     if timeout <= 0:
         raise TimeoutError("No time remaining for replay")
+    runtime = SEQUENCE_RUNTIME_SECONDS if contract.sequence is not None else SCALAR_RUNTIME_SECONDS
+    # The isolated worker enforces its own runtime limit after Docker starts it.
+    startup = 0 if trusted_local else DOCKER_STARTUP_SECONDS
+    limit = min(timeout, runtime + startup)
     if contract.sequence is not None:
         steps = inputs["steps"]
         trace = execute(
             symbol,
             {},
-            min(10, timeout),
+            limit,
             trusted_local,
             sequence={**asdict(contract.sequence), "steps": steps},
         )
@@ -120,7 +130,7 @@ def observation(
         inputs = {name: inputs[name] for name in contract.inputs}
     if not all(item.expression.evaluate(inputs) for item in contract.domain):
         raise ValueError("Candidate outside contract domain")
-    result = execute(symbol, inputs, min(5, timeout), trusted_local)
+    result = execute(symbol, inputs, limit, trusted_local)
     expected_type = {"int": int, "bool": bool, "str": str}[contract.result]
     if type(result) is not expected_type and result != EXCEPTION_RESULT:
         raise ValueError("Unexpected return type during replay")
@@ -454,8 +464,13 @@ def replay(case: dict[str, Any], trusted_local: bool) -> Any:
         for clause in contract.ensures:
             if clause.id == case["requirement_id"] and clause.line == case["line"]:
                 paths_for(symbol, contract, case["max_paths"])
+                replay_budget = (
+                    SCALAR_RUNTIME_SECONDS
+                    if trusted_local
+                    else SEQUENCE_RUNTIME_SECONDS + DOCKER_STARTUP_SECONDS
+                )
                 violation, result = observation(
-                    symbol, contract, clause, case["inputs"], 5, trusted_local
+                    symbol, contract, clause, case["inputs"], replay_budget, trusted_local
                 )
                 if violation and type(result) is type(case["actual"]) and result == case["actual"]:
                     return result

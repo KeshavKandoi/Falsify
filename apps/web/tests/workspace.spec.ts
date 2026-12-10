@@ -25,6 +25,7 @@ test("landing preview, recorded workspace and export", async ({page})=>{
 
 test("fixture review, live events, results and independent replay", async ({page})=>{
   test.skip(process.env.FALSIFY_E2E_FIXTURES !== "1", "Requires enabled Docker fixture runner");
+  test.setTimeout(85000);
   await page.goto("/workspace");
   await page.getByRole("button",{name:"Connect repository",exact:true}).click();
   await page.getByRole("button",{name:"Load fixture"}).click();
@@ -35,7 +36,7 @@ test("fixture review, live events, results and independent replay", async ({page
   await expect(page.getByText("Contract version approved.")).toBeVisible();
   await page.getByRole("button",{name:"Verification",exact:true}).click();
   await page.getByRole("button",{name:"Run verification"}).click();
-  await expect(page.getByText("Audit status: completed")).toBeVisible({timeout:20000});
+  await expect(page.getByText("Audit status: completed")).toBeVisible({timeout:35000});
   await expect(page.getByText("replay completed",{exact:true})).toBeVisible();
   const report = page.waitForEvent("download");
   await page.getByRole("link",{name:"SARIF report"}).click();
